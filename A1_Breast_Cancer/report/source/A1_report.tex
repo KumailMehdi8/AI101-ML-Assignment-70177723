@@ -1,0 +1,112 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+% ---- Same layout as the supplied template: A4, two columns, 10 pt, Times -------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.5cm,bottom=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor,microtype,amsmath,amssymb,url}
+\usepackage[font=small,labelsep=colon,skip=3pt]{caption}
+\usepackage[colorlinks=true,urlcolor=black,linkcolor=black,citecolor=black]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\parindent}{1em}\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}\setlength{\floatsep}{5pt plus 2pt minus 2pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\pagestyle{plain}
+
+% ---- 1. FILL IN YOUR DETAILS (only here) ---------------------------------------------------------------
+\newcommand{\studentname}{Kumail Mehdi}
+\newcommand{\rollno}{70177723}
+\newcommand{\sectionname}{B}
+\newcommand{\ghuser}{KumailMehdi8}
+
+% ---- hints and TODO markers -----------------------------------------------------------------------------
+% Set \hintsfalse before you export the final PDF: it hides every grey hint paragraph.
+\newif\ifhints \hintsfalse
+\newcommand{\hint}[1]{\ifhints{\par\color{gray}\itshape\footnotesize #1\par}\fi}
+\newcommand{\todo}[1]{{\bfseries\color{red}[#1]}}          % anything still red in the PDF is not finished
+
+% ---- picks up tables / figures / numbers produced by the notebook ---------------------------------------
+\newcommand{\tabin}[1]{\IfFileExists{../../tables/#1.tex}{\input{../../tables/#1.tex}}{\IfFileExists{tables/#1.tex}{\input{tables/#1.tex}}{\fbox{\footnotesize run the notebook to create tables/#1.tex}}}}
+\newcommand{\figin}[2][\columnwidth]{\IfFileExists{../../figures/#2.pdf}{\includegraphics[width=#1]{../../figures/#2.pdf}}{\IfFileExists{figures/#2.pdf}{\includegraphics[width=#1]{figures/#2.pdf}}{\fbox{\parbox{0.9\columnwidth}{\centering\footnotesize\vspace{1.2cm}run the notebook to create figures/#2.pdf\vspace{1.2cm}}}}}}
+% every macro below is overwritten by tables/A1_numbers.tex (written by the notebook)
+\newcommand{\nm}[1]{\expandafter\newcommand\csname #1\endcsname{\todo{#1}}}
+\nm{nBestModel}\nm{nBestAcc}\nm{nBestPrec}\nm{nBestRecall}\nm{nBestF}\nm{nBestAUC}\nm{nBestFN}\nm{nBestFP}
+\nm{nBestCVF}\nm{nBestCVFstd}\nm{nBestCVRecall}\nm{nBestCVAUC}\nm{nMajAcc}
+\nm{nThr}\nm{nThrRecall}\nm{nThrPrec}\nm{nThrF}\nm{nThrFN}\nm{nThrFP}\nm{nPrecCost}
+\nm{nThrHi}\nm{nThrHiRecall}\nm{nThrHiPrec}\nm{nThrHiFN}\nm{nThrHiFP}\nm{nPrecCostHi}\nm{nThrMid}\nm{nThrMidRecall}\nm{nThrMidPrec}
+\nm{nOofRecall}\nm{nOofPrec}\nm{nOofPrecDef}\nm{nOofRecallDef}
+\nm{nNCorrPairs}\nm{nNCorrGroups}\nm{nCorrCut}\nm{nRadPer}\nm{nRadArea}\nm{nNKeep}\nm{nNDrop}
+\nm{nRedF}\nm{nRedRecall}\nm{nRedAUC}\nm{nFullF}
+\nm{nLRF}\nm{nLRRecall}\nm{nLRFN}\nm{nLRAUC}\nm{nLRCVF}\nm{nLRRedF}\nm{nLRRedRecall}\nm{nMinRecall}\nm{nMaxFN}
+\nm{nTopLR}\nm{nTopRF}\nm{nNtrain}\nm{nNtest}\nm{nSeed}\nm{nFolds}\nm{nNConfigs}\nm{nTimeMin}
+\IfFileExists{../../tables/A1_numbers.tex}{\input{../../tables/A1_numbers.tex}}{\IfFileExists{tables/A1_numbers.tex}{\input{tables/A1_numbers.tex}}{}}
+
+\begin{document}
+\twocolumn[{\begin{center}
+{\scshape\footnotesize The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[3pt]
+{\Large\bfseries Task A1: Breast Cancer Diagnosis from Cell-Nucleus Measurements}\\[3pt]
+{\normalsize \studentname \quad$|$\quad Roll No. \rollno \quad$|$\quad Section \sectionname}\\[2pt]
+{\footnotesize Repository: \texttt{https://github.com/\ghuser/AI101-ML-Assignment-\rollno} \quad$|$\quad Instructor: Dr. Muhammad Awais, AI Architect}
+\end{center}\vspace{2pt}}]
+
+\section{Introduction}
+\hint{Context and motivation, what you did, and your main finding in one sentence.}
+A fine-needle aspirate of a breast mass is examined under a microscope, and deciding whether the mass is malignant is slow expert work. We classify masses as malignant or benign from 30 measurements of the cell nuclei. Six classifiers were tuned with 5-fold cross-validation on a stratified 80\,\% training split and tested once on the remaining 20\,\%. The model chosen on cross-validation, \nBestModel, reached malignant recall \nBestRecall, F1 \nBestF\ and ROC-AUC \nBestAUC\ on the test set, with no false alarms.
+
+\section{Problem Statement}
+\hint{Formal definition: input, output, task type, metric, constraints.}
+Given $\mathbf{x}\in\mathbb{R}^{30}$ (mean, standard error and ``worst'' value of ten nucleus properties), learn $f:\mathbf{x}\mapsto y\in\{0=\text{benign},1=\text{malignant}\}$. This is supervised binary classification with malignant as the positive class. A missed cancer (false negative) costs far more than a false alarm, so the primary metrics are malignant recall and F1, plus ROC-AUC; we also require a decision threshold that keeps recall $\geq 0.95$. Classes are mildly imbalanced (37\,\% malignant) and the data set is small.
+
+\section{Dataset Used}
+\hint{Name, source, link, citation, licence; how it was collected; features and target; cleaning.}
+We use the Breast Cancer Wisconsin (Diagnostic) data set~\cite{wdbc} (UCI id 17, CC BY 4.0), loaded with \texttt{sklearn.datasets.load\_breast\_cancer}~\cite{sklearn}. Each sample was computed from a digitised image of a fine-needle aspirate: for ten nucleus properties (radius, texture, perimeter, area, smoothness, compactness, concavity, concave points, symmetry, fractal dimension) the mean, standard error (SE) and worst value are given. scikit-learn codes benign as 1; we re-coded malignant as 1. No values are missing and there are no duplicate rows (Table~\ref{tab:stats}), so no cleaning was needed. Scaling is the only preprocessing, done inside a pipeline.
+
+\section{Dataset Statistics}
+\hint{One table and at least one EDA figure.}
+\begin{table}[t]\caption{Dataset statistics.}\label{tab:stats}\centering\small\tabin{A1_stats}\end{table}
+\begin{figure}[t]\centering\figin{A1_eda}\caption{EDA: (a) class distribution, (b) correlation heat-map of the 30 features on the training set (m.\ = mean, se = standard error, w.\ = worst).}\label{fig:eda}\end{figure}
+Fig.~\ref{fig:eda}b shows blocks of strongly correlated features. On the training set \nNCorrPairs\ feature pairs have $|r|>\nCorrCut$, forming \nNCorrGroups\ groups; the largest is the size group (radius, perimeter, area and their worst values; $r$ = \nRadPer\ for mean radius vs.\ perimeter and \nRadArea\ vs.\ area). A per-class summary-statistics table of the ten mean features is in the repository (\texttt{tables/A1\_summary.tex}).
+
+\section{Methodology}
+\subsection{Learning Setting}
+\hint{Task type, models chosen and why.}
+Supervised binary classification. Logistic regression is the linear baseline; an RBF-kernel SVM and $k$-NN are non-linear distance-based models; random forest and gradient boosting are tree ensembles that cope with redundant features; a small MLP is the neural model. Every model is a scikit-learn pipeline of \texttt{StandardScaler} followed by the classifier, and outputs a probability of malignancy.
+\subsection{Data Split Approach}
+\hint{Ratios, stratification, seed, leakage prevention.}
+Stratified 80/20 train/test split with seed \nSeed\ (\nNtrain\ training, \nNtest\ test samples). Hyper-parameters were tuned by grid search with \nFolds-fold stratified cross-validation on the training set only (\nNConfigs\ configurations in total), selecting by mean CV F1. Because the scaler sits inside the pipeline, it is re-fitted on each training fold. The best model overall is the one with the highest CV F1; the decision threshold is chosen on out-of-fold training predictions. The test set is used once at the end.
+\subsection{Parameter Settings}
+\hint{One row per model: search space and chosen values.}
+\begin{table}[t]\caption{Hyper-parameter search spaces and selected values (cw = class weight, bal = balanced, -- = none).}\label{tab:params}\centering\scriptsize\tabin{A1_params}\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+\hint{Every number must come from your notebook. Report all models on the same test set.}
+\begin{table*}[t]\caption{Test-set results at threshold 0.5 (malignant = positive) and CV F1 (mean $\pm$ std over \nFolds\ folds, training set). Best value in bold.}\label{tab:res}\centering\small\tabin{A1_results}\end{table*}
+\begin{figure}[t]\centering\figin{A1_roc_cm}\caption{(a) Test ROC curves of all models, (b) test confusion matrix of \nBestModel.}\label{fig:roc}\end{figure}
+\begin{table}[t]\caption{Threshold study for \nBestModel: thresholds chosen on training out-of-fold probabilities, scored on the test set.}\label{tab:thr}\centering\scriptsize\resizebox{\columnwidth}{!}{\tabin{A1_threshold}}\end{table}
+\begin{table}[t]\caption{Ablation: all 30 features vs.\ \nNKeep\ features after dropping \nNDrop\ highly correlated ones (each re-tuned).}\label{tab:abl}\centering\scriptsize\resizebox{\columnwidth}{!}{\tabin{A1_ablation}}\end{table}
+Table~\ref{tab:res} compares all models; Fig.~\ref{fig:roc} shows ROC curves and the confusion matrix of the selected model, Table~\ref{tab:thr} the threshold study and Table~\ref{tab:abl} the correlated-feature ablation.
+\subsection{Analysis}
+\hint{Answer ALL task questions in your own words.}
+\textbf{Best model and accuracy.} \nBestModel\ had the highest CV F1 (\nBestCVF\,$\pm$\,\nBestCVFstd) and was selected; on test it scored F1 \nBestF\ with \nBestFN\ missed cancers and \nBestFP\ false alarms. Logistic regression did slightly better on test (F1 \nLRF, \nLRFN\ missed), but choosing it after seeing the test set would leak test information; all CV scores overlap within one standard deviation, so the models are practically tied. Accuracy alone is misleading: predicting ``benign'' for everyone already gives \nMajAcc\ accuracy with zero recall, and an accuracy point hides whether the errors are missed cancers or false alarms. Every model had perfect test precision, so all differences come from false negatives (up to \nMaxFN).
+
+\textbf{Threshold.} At the default 0.5 the selected model already has out-of-fold recall \nOofRecallDef\ on the training set, so the 0.95 target needs no change ($t=\nThr$, test recall \nThrRecall, precision cost \nPrecCost). Asking for out-of-fold recall 1.00 lowers the threshold to \nThrHi: test recall becomes \nThrHiRecall\ and precision \nThrHiPrec\ (\nThrHiFN\ FN, \nThrHiFP\ FP). Lowering the threshold converts false negatives into true positives but lets more benign masses cross it, so false positives rise and precision falls; in screening this is the preferred trade.
+
+\textbf{Features.} The largest standardised logistic-regression coefficients belong to \nTopLR; the random forest ranks \nTopRF\ highest. Both point to the size and shape (``worst'') of the nuclei. Dropping \nNDrop\ highly correlated features left \nBestModel\ unchanged on test (F1 \nRedF\ vs.\ \nFullF), while logistic regression fell from F1 \nLRF\ to \nLRRedF; the removed features are mostly redundant copies of the size group.
+
+\textbf{Limitations.} With only \nNtest\ test samples, one error changes recall by about 0.02, so test differences between models are not significant. The data come from one clinic, and the threshold was set on a small training set.
+
+\section{Conclusion}
+\hint{Two or three sentences.}
+All six models separate malignant from benign masses well (test ROC-AUC $\geq$ \nMinAUC), and the cross-validated \nBestModel\ reaches recall \nBestRecall\ with perfect precision. Lowering the threshold trades false alarms for fewer missed cancers. Repeated cross-validation or nested CV and an external test set would give more reliable comparisons.
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to write the notebook code and the LaTeX report template, to run the notebook on my computer, and to draft a first version of the report text, which I must rewrite in my own words before submission. I verified this content by reading the code line by line and checking every number in this report against my notebook output. All experiments, results and analysis in this report were checked by me, and I take full responsibility for this work.
+
+\begin{thebibliography}{9}\small
+\bibitem{wdbc} W.~H. Wolberg, W.~N. Street and O.~L. Mangasarian, ``Breast Cancer Wisconsin (Diagnostic),'' UCI Machine Learning Repository, 1995, doi:10.24432/C5DW2B. See also W.~N. Street, W.~H. Wolberg and O.~L. Mangasarian, ``Nuclear feature extraction for breast tumor diagnosis,'' \textit{Proc. SPIE} 1905, 1993.
+\bibitem{sklearn} F. Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
