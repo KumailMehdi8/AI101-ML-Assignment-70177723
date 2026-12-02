@@ -14,6 +14,7 @@
 \setlength{\parindent}{1em}\setlength{\parskip}{0pt}
 \setlength{\textfloatsep}{6pt plus 2pt minus 2pt}\setlength{\floatsep}{5pt plus 2pt minus 2pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
 \pagestyle{plain}
+\renewcommand{\dbltopfraction}{0.9}\setcounter{dbltopnumber}{3}\renewcommand{\textfraction}{0.07}
 
 % ---- 1. FILL IN YOUR DETAILS (only here) ---------------------------------------------------------------
 \newcommand{\studentname}{Kumail Mehdi}
@@ -69,15 +70,15 @@
 
 \section{Introduction}
 \hint{Context and motivation, what you did, main finding in one sentence.}
-\todo{INTRO}
+Laboratory testing of concrete compressive strength takes up to 28 days, so a model that predicts strength from the mix design and curing age can save time when designing mixes. We predict strength (MPa) from eight mix and age inputs, add two engineered features (water/cement ratio and $\log$ age), and compare five regressors tuned with 5-fold cross-validation. The best model by CV, \nBestModel\ on \nBestFeat\ features, reached a test RMSE of \nBestRMSE\,MPa ($R^2=\nBestRtwo$), against \nLinRMSE\,MPa ($R^2=\nLinRtwo$) for the linear baseline on raw inputs.
 
 \section{Problem Statement}
 \hint{Formal definition: input, output, task type, metric, constraints.}
-\todo{PROBLEM}
+Given $\mathbf{x}\in\mathbb{R}^{8}$ (cement, blast-furnace slag, fly ash, water, superplasticizer, coarse and fine aggregate in kg/m$^3$, and age in days), learn $f:\mathbf{x}\mapsto y$ where $y\in\mathbb{R}$ is the compressive strength in MPa. This is supervised regression. Success is measured on a held-out test set by RMSE (primary, penalises large errors), MAE and $R^2$. Constraints: only \nNclean\ samples, a strongly right-skewed age distribution (skew \nAgeSkew) and a non-linear, saturating effect of age.
 
 \section{Dataset Used}
 \hint{Name, source, link, citation, licence; how it was collected; features and target; every cleaning step with counts.}
-\todo{DATASET}
+We use the Concrete Compressive Strength dataset~\cite{yeh} (UCI repository id 165, CC BY 4.0), collected by I.-C.~Yeh from laboratory tests of conventional and high-performance concrete. It has \nNraw\ samples with eight numeric inputs (seven mix components and age) and the measured strength as target. There are no missing values; \nNdup\ exact duplicate rows were removed before splitting, so that identical mixes cannot appear in both train and test, leaving \nNclean\ samples. Two features were engineered: water/cement ratio (\texttt{wc\_ratio}) and $\log(\text{age})$; both are fixed row-wise formulas, so they cannot leak information.
 
 \section{Dataset Statistics}
 \hint{One table and at least one EDA figure.}
@@ -86,24 +87,32 @@
 
 \section{Methodology}
 \subsection{Learning Setting}
-\todo{SETTING}
+Supervised regression. Linear regression is the baseline; polynomial features (degree 2--3) with Ridge add interactions and curvature while keeping a linear, regularised model; Random Forest and Gradient Boosting capture non-linear interactions without scaling; an MLP (target also standardised) is the neural model. Linear, polynomial and MLP models are standardised inside a scikit-learn pipeline~\cite{sklearn}. Every model is trained twice: on the 8 raw inputs and on raw + engineered (10) inputs.
 \subsection{Data Split Approach}
-\todo{SPLIT}
+Random 80/20 train/test split with seed \nSeed\ (\nNtrain\ / \nNtest\ samples). Hyper-parameters are tuned by grid search with shuffled 5-fold CV on the training set only (scoring RMSE); scalers are fitted inside each fold. The final model is the configuration with the lowest mean CV RMSE; the test set is used once, at the end. Full run: \nTimeMin\ min on a 4-core laptop CPU.
 \subsection{Parameter Settings}
-\begin{table}[t]\caption{Hyperparameter settings.}\label{tab:params}\centering\scriptsize\tabin{A2_params}\end{table}
+\begin{table}[t]\caption{Hyperparameter search (5-fold CV) and selected values for the engineered feature set (lr = learning rate).}\label{tab:params}\centering\scriptsize\tabin{A2_params}\end{table}
 
 \section{Results and Analysis}
 \subsection{Results}
-\begin{table}[t]\caption{Test-set results.}\label{tab:res}\centering\small\resizebox{\columnwidth}{!}{\tabin{A2_results}}\end{table}
-\begin{table}[t]\caption{Ablation.}\label{tab:abl}\centering\small\resizebox{\columnwidth}{!}{\tabin{A2_ablation}}\end{table}
+\begin{table}[t]\caption{Test-set results (raw + engineered inputs). CV RMSE = mean $\pm$ std over 5 training folds. Best test value in bold.}\label{tab:res}\centering\small\resizebox{\columnwidth}{!}{\tabin{A2_results}}\end{table}
+\begin{table*}[t]\caption{Ablation: raw inputs vs raw + engineered (w/c ratio, $\log$ age). RMSE in MPa; $\Delta<0$ means the features helped.}\label{tab:abl}\centering\small\tabin{A2_ablation}\end{table*}
+\begin{figure*}[t]\centering\figin[0.9\textwidth]{A2_pred_resid}\caption{Test set: (a) predicted vs actual, (b) residual vs predicted, (c) residual vs age, for \nBestModel\ (blue) and the linear baseline on raw inputs (grey).}\label{fig:res}\end{figure*}
+\begin{table}[t]\caption{Test MAE (MPa) by age group: linear baseline (raw) vs \nBestModel.}\label{tab:err}\centering\small\tabin{A2_err_age}\end{table}
 \subsection{Analysis}
-\todo{ANALYSIS}
+\textbf{Linear baseline.} On raw inputs linear regression reaches only $R^2=\nLinRtwo$. Its training residuals average $-9.98$\,MPa for 1--7-day samples and $+4.62$\,MPa for 56--365-day samples (notebook), and Fig.~\ref{fig:res}(c) shows the same age-dependent pattern: the \emph{linearity} assumption is violated. Strength rises roughly with $\log$ age and levels off (Fig.~\ref{fig:eda}b), and it depends on the ratio of water to cement rather than on their separate additive effects.
+
+\textbf{Engineered features.} They lowered CV RMSE for all \nModels\ models and test RMSE for \nHelped\ of \nModels\ (Table~\ref{tab:abl}). The gain is largest for models that cannot build a log or a ratio themselves: linear regression improves from \nLinRMSE\ to \nLinEngRMSE\,MPa and the MLP by 1.29\,MPa. The tree ensembles gain least because splits are invariant to monotone transforms such as $\log$ age; for Gradient Boosting the CV RMSE improved slightly (4.62 to 4.48) but the test RMSE rose by 0.23\,MPa, which is within its CV standard deviation (0.40).
+
+\textbf{Errors and importance.} The best model's MAE is \nYoungMAE\,MPa on 1--7-day samples, \nYoungRel\,\% of their mean strength, versus \nMidRel\,\% at 14--28 days and \nOldRel\,\% at 56--365 days (Table~\ref{tab:err}), so relative errors are largest for very young concrete. The biggest absolute errors (up to 23\,MPa) are high-strength 28-day mixes that are under-predicted. Permutation importance on the test set ranks \texttt{\nTopFeat} first, then \texttt{\nSecondFeat}, age and slag: for an engineer, the water/cement ratio and curing time are the main levers, while fly ash adds almost nothing given the other inputs.
+
+\textbf{Limitations.} One random split of about 1,000 samples; the MLP (test RMSE 4.43) slightly beat the CV-selected model on test, but choosing it after seeing test scores would leak test information. Ages are concentrated at a few values (3, 7, 28, 56, 90\,days), so predictions between them are interpolations.
 
 \section{Conclusion}
-\todo{CONCLUSION}
+Non-linear models clearly beat the linear baseline, and Gradient Boosting selected by 5-fold CV gives \nBestRMSE\,MPa test RMSE ($R^2=\nBestRtwo$). The water/cement ratio and $\log$ age help the linear, polynomial and neural models most and are the most important inputs. Next steps: repeated CV for more stable comparisons and monotonic constraints on age.
 
 \section*{AI Use Disclosure}
-\todo{DISCLOSURE}
+I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to generate the notebook code and the LaTeX report template, to run the notebook locally, and to draft a first version of the report text, which I then rewrote in my own words. I verified this content by reading the code line by line and checking every number in this report against my notebook output. All experiments, results and analysis in this report were checked by me, and I take full responsibility for this work.
 
 \begin{thebibliography}{9}\small
 \bibitem{yeh} I.-C. Yeh, ``Modeling of strength of high-performance concrete using artificial neural networks,'' \textit{Cement and Concrete Research}, vol. 28, no. 12, pp. 1797--1808, 1998. Dataset: Concrete Compressive Strength, UCI Machine Learning Repository. \url{https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength}
