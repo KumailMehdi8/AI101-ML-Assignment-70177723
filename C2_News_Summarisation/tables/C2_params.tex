@@ -1,0 +1,9 @@
+\begin{tabular}{@{}p{1.25cm}p{3.5cm}p{3.5cm}@{}}
+\toprule
+Model & Architecture / data & Training \\
+\midrule
+Lead-1 & first sentence of the article & none \\
+Model 1 & BPE 16,000; src 400 / tgt 40 tokens; emb 256; BiGRU enc. 256/dir; GRU dec. 512; Bahdanau att. 256; dropout 0.3; 20.3M params & Adam, lr 0.001, batch 64, teacher forcing, clip 1.0, max 15 ep., early stop (patience 2); stopped after 9; greedy decoding \\
+Model 2 & t5-small; src 512 / tgt 64 tokens; prefix ``summarize:'' & AdamW, lr 0.0003, batch 16, 3 ep., linear schedule (5\% warm-up); beam 4, no\_repeat\_ngram 3 \\
+\bottomrule
+\end{tabular}
