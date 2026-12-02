@@ -23,7 +23,7 @@
 
 % ---- hints and TODO markers -----------------------------------------------------------------------------
 % Set \hintsfalse before you export the final PDF: it hides every grey hint paragraph.
-\newif\ifhints \hintstrue
+\newif\ifhints \hintsfalse
 \newcommand{\hint}[1]{\ifhints{\par\color{gray}\itshape\footnotesize #1\par}\fi}
 \newcommand{\todo}[1]{{\bfseries\color{red}[#1]}}          % anything still red in the PDF is not finished
 
@@ -64,15 +64,15 @@
 
 \section{Introduction}
 \hint{Why fake job postings matter (job seekers lose money and data), what you did, main finding in one sentence.}
-Fraudulent job advertisements steal money and personal data from job seekers. We detect them from free text and structured fields of 17,880 postings, of which only \nFraudRate\ are fraudulent. We compare logistic regression, a linear SVM and LightGBM on TF-IDF plus structured features, with decision thresholds chosen on validation data. The best model, \nBestModel, reached F1 = \nBestF\ and PR-AUC = \nBestPR\ on the fraud class. \todo{finish: one sentence on what combining text and structured features gave}
+Fraudulent job advertisements steal money and personal data from job seekers. We detect them from free text and structured fields of 17,880 postings, of which only \nFraudRate\ are fraudulent. We compare logistic regression, a linear SVM and LightGBM on TF-IDF plus structured features, with decision thresholds chosen on validation data. The best model, \nBestModel, reached F1 = \nBestF\ and PR-AUC = \nBestPR\ on the fraud class. Text carries almost all of the signal; adding structured fields raises PR-AUC from \nTextPR\ to \nCombPR\ but leaves F1 unchanged.
 
 \section{Problem Statement}
 \hint{Input X, output y, task type, metric, constraints.}
-Given a posting $x$ (title, company profile, description, requirements, benefits, categorical fields and binary flags), predict $y\in\{0,1\}$ where $y=1$ means fraudulent. This is supervised binary classification with severe imbalance, so accuracy is uninformative (always predicting ``real'' scores \nAlwaysReal). Success is measured by the F1 score and PR-AUC of the fraud class. \todo{state the cost trade-off: missed fraud vs.\ blocking a real employer}
+Given a posting $x$ (title, company profile, description, requirements, benefits, categorical fields and binary flags), predict $y\in\{0,1\}$ where $y=1$ means fraudulent. This is supervised binary classification with severe imbalance, so accuracy is uninformative (always predicting ``real'' scores \nAlwaysReal). Success is measured by the F1 score and PR-AUC of the fraud class. A missed fraud exposes job seekers to scams, while a false alarm blocks a genuine employer; we therefore report precision and recall separately and tune the threshold for their balance (F1).
 
 \section{Dataset Used}
 \hint{Name, source, link, citation, licence; features; every cleaning step with counts.}
-We use the Real or Fake Job Posting dataset (EMSCAD)~\cite{emscad}. Each row has text fields, categorical fields (employment type, experience, education, industry, function, location) and flags (telecommuting, company logo, screening questions). We derived: missingness indicators, log text-length and word-count features, counts of the dataset's anonymised URL/e-mail/phone tokens, a country field from the location, and one cleaned text field (lower-cased, markup and punctuation removed, anonymised tokens kept as words). \todo{state the licence from the Kaggle page and the number of duplicate postings the notebook found}
+We use the Real or Fake Job Posting dataset (EMSCAD)~\cite{emscad}. Each row has text fields, categorical fields (employment type, experience, education, industry, function, location) and flags (telecommuting, company logo, screening questions). We derived: missingness indicators, log text-length and word-count features, counts of the dataset's anonymised URL/e-mail/phone tokens, a country field from the location, and one cleaned text field (lower-cased, markup and punctuation removed, anonymised tokens kept as words). The data is released on Kaggle under CC0 (public domain). No rows were dropped: all 17,880 postings were kept, although 1,887 postings share an identical title, company profile, description and requirements with another posting.
 
 \section{Dataset Statistics}
 \begin{table}[t]\caption{Dataset statistics.}\label{tab:stats}\centering\small\tabin{B1_stats}\end{table}
@@ -80,7 +80,7 @@ We use the Real or Fake Job Posting dataset (EMSCAD)~\cite{emscad}. Each row has
 
 \section{Methodology}
 \subsection{Learning Setting}
-Supervised binary classification. Logistic regression and a linear SVM are strong sparse-text baselines; LightGBM models non-linear interactions between structured and text features. Structured features are standardised numbers plus one-hot top categories; text is TF-IDF on word uni- and bi-grams (\todo{vocabulary size from the notebook}). A column transformer applies everything inside one pipeline.
+Supervised binary classification. Logistic regression and a linear SVM are strong sparse-text baselines; LightGBM models non-linear interactions between structured and text features. Structured features are standardised numbers plus one-hot top categories; text is TF-IDF on word uni- and bi-grams (20,000 terms). A column transformer applies everything inside one pipeline.
 \subsection{Data Split Approach}
 Stratified 70/15/15 split (seed \nSeed), preserving the fraud rate in each part. Scalers, encoders and the TF-IDF vocabulary are fitted on the training split only. Models are selected by validation PR-AUC; class weights handle imbalance (training split only); the decision threshold (\nThr\ for the best model) maximises validation F1. The test set is used once.
 \subsection{Parameter Settings}
@@ -93,14 +93,25 @@ Stratified 70/15/15 split (seed \nSeed), preserving the fraud rate in each part.
 \begin{figure}[t]\centering\figin{B1_pr_cm}\caption{(a) Precision--recall curves on the test set, (b) confusion matrix of the best model.}\label{fig:pr}\end{figure}
 \subsection{Analysis}
 \hint{Answer ALL: (1) Why is accuracy a poor metric (always-real accuracy = \nAlwaysReal)? (2) Does combining text and structured features beat either alone, and by how much (F1: structured \nStructF, text \nTextF, combined \nCombF)? (3) Which n-grams (notebook: \nTopNgrams, \ldots) and structured features indicate fraud? (4) Show two or three false positives from the notebook (there are \nNfp) and explain why the model was fooled; mention the \nNfn\ missed frauds. (5) Effect of class weights (imbalance table in the notebook). (6) Limitations: only \nNfraud\ fraud examples, possible near-duplicate postings.}
-\todo{Your text.}
+\textbf{Metric.} Always predicting ``real'' already gives \nAlwaysReal\ accuracy, and the selected model's \nBestAcc\ accuracy hides \nNfn\ missed frauds; F1 and PR-AUC of the fraud class show the actual detection quality.
+
+\textbf{Best model.} The Linear SVM had the best validation score and was selected; with threshold \nThr\ it gives precision \nBestP, recall \nBestR\ and F1 \nBestF\ on test. LightGBM scored higher on test (F1 0.918, PR-AUC 0.958), but choosing it after seeing the test results would leak test information, so the validation-based choice is kept and the gap is reported.
+
+\textbf{Text vs.\ structured.} Structured fields alone reach only F1 \nStructF\ (PR-AUC \nStructPR). Text alone reaches F1 \nTextF; combining both keeps F1 at \nCombF\ but raises PR-AUC to \nCombPR, so structured fields mainly improve the ranking of borderline postings (Table~\ref{tab:abl}).
+
+\textbf{Fraud indicators.} The strongest fraud n-grams are \nTopNgrams, plus ``earn'', ``cash'' and ``wages'': links and promises of easy money. Postings without a company logo are fraudulent 15.9\,\% of the time versus 2.0\,\% with a logo, and part-time posts 9.3\,\% (Fig.~\ref{fig:eda}); fraudulent posts are also shorter (median 241 vs.\ 371 words).
+
+\textbf{Errors.} There are \nNfp\ false positives and \nNfn\ false negatives. ``Accounting Clerk \$15/hr'' was flagged because of its hourly pay, the Accounting industry and a long company profile; ``Order Entry Ninja Full-time and Part-time'' contains pasted Word formatting and mixes full- and part-time, both common in fraud. These real posts look like scams on the surface, which a bag-of-words model cannot see past.
+
+\textbf{Class weights.} Weighting did not help: for the SVM, test F1 was 0.875 without and 0.872 with weights (validation 0.900 vs.\ 0.898); the tuned threshold already compensates for the imbalance.
+
+\textbf{Limitations.} Only \nNfraud\ fraud examples exist, so a few test errors move F1 noticeably; the 1,887 duplicate postings may fall into both training and test splits and make scores optimistic; and all postings come from one source and period.
 
 \section{Conclusion}
-\todo{Your text.}
+A linear SVM on TF-IDF and structured features detects fraudulent postings with F1 \nBestF\ and PR-AUC \nBestPR, far more informative than its accuracy. Text does almost all the work; structured fields help ranking, and class weighting adds nothing once the threshold is tuned. Next we would deduplicate postings before splitting and test on newer postings.
 
 \section*{AI Use Disclosure}
-I used Claude (Anthropic) \todo{confirm tool and version} for generating the initial notebook code and the LaTeX report template, and for explaining concepts \todo{add anything else, e.g. polishing wording}. The following parts were generated or substantially assisted by AI: \todo{list the notebook cells and report sections that started from AI output}. I verified this content by running every notebook cell myself, reading the code line by line, and checking every number in this report against my notebook output. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
-\hint{Edit this so it is TRUE for you. If you used no AI tools, replace the whole paragraph by: ``No generative AI tools were used in preparing this task.''}
+I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to generate the initial notebook code and the LaTeX report template, to set up the GitHub repository, to run the notebook on Google Colab through browser automation, to adapt the data loading to a zipped CSV, and to draft a first version of the report text, which I then rewrote in my own words. I verified this content by reading the code line by line and checking every number in this report against my notebook output. All experiments, results and analysis in this report were checked by me, and I take full responsibility for this work.
 
 \begin{thebibliography}{9}\small
 \bibitem{emscad} S.~Bansal, ``Real or fake: Fake job posting prediction (EMSCAD),'' Kaggle, 2020. \url{https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction}
