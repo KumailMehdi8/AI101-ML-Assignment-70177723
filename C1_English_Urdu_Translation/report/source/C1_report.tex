@@ -1,0 +1,144 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+% ---- Same layout as the supplied template: A4, two columns, 10 pt, Times -------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.5cm,bottom=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor,microtype,amsmath,amssymb,url}
+\usepackage[font=small,labelsep=colon,skip=3pt]{caption}
+\usepackage[colorlinks=true,urlcolor=black,linkcolor=black,citecolor=black]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\parindent}{1em}\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}\setlength{\floatsep}{5pt plus 2pt minus 2pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\pagestyle{plain}
+
+% ---- 1. FILL IN YOUR DETAILS (only here) ---------------------------------------------------------------
+\newcommand{\studentname}{Kumail Mehdi}
+\newcommand{\rollno}{70177723}
+\newcommand{\sectionname}{B}
+\newcommand{\ghuser}{KumailMehdi8}
+
+% ---- hints and TODO markers -----------------------------------------------------------------------------
+% Set \hintsfalse before you export the final PDF: it hides every grey hint paragraph.
+\newif\ifhints \hintstrue
+\newcommand{\hint}[1]{\ifhints{\par\color{gray}\itshape\footnotesize #1\par}\fi}
+\newcommand{\todo}[1]{{\bfseries\color{red}[#1]}}          % anything still red in the PDF is not finished
+
+% ---- picks up tables / figures / numbers produced by the notebook ---------------------------------------
+% Urdu text is shown through figures rendered by the notebook (C1_examples, C1_attention), so pdfLaTeX/XeLaTeX both work.
+\newcommand{\tabin}[1]{\IfFileExists{../../tables/#1.tex}{\input{../../tables/#1.tex}}{\IfFileExists{tables/#1.tex}{\input{tables/#1.tex}}{\fbox{\footnotesize run the notebook to create tables/\detokenize{#1}.tex}}}}
+\newcommand{\figin}[2][\columnwidth]{\IfFileExists{../../figures/#2.pdf}{\includegraphics[width=#1]{../../figures/#2.pdf}}{\IfFileExists{figures/#2.pdf}{\includegraphics[width=#1]{figures/#2.pdf}}{\fbox{\parbox{0.9\columnwidth}{\centering\footnotesize\vspace{1.2cm}run the notebook to create figures/\detokenize{#2}.pdf\vspace{1.2cm}}}}}}
+\newcommand{\nRawTrain}{\todo{nRawTrain}}
+\newcommand{\nCleanTrain}{\todo{nCleanTrain}}
+\newcommand{\nCleanPct}{\todo{nCleanPct}}
+\newcommand{\nTrainSub}{\todo{nTrainSub}}
+\newcommand{\nVal}{\todo{nVal}}
+\newcommand{\nTest}{\todo{nTest}}
+\newcommand{\nEnMean}{\todo{nEnMean}}
+\newcommand{\nUrMean}{\todo{nUrMean}}
+\newcommand{\nEnMed}{\todo{nEnMed}}
+\newcommand{\nUrMed}{\todo{nUrMed}}
+\newcommand{\nVocabEn}{\todo{nVocabEn}}
+\newcommand{\nVocabUr}{\todo{nVocabUr}}
+\newcommand{\nOOVEn}{\todo{nOOVEn}}
+\newcommand{\nOOVUr}{\todo{nOOVUr}}
+\newcommand{\nSPMVocab}{\todo{nSPMVocab}}
+\newcommand{\nTestInTrain}{\todo{nTestInTrain}}
+\newcommand{\nMoneGreedyBLEU}{\todo{nMoneGreedyBLEU}}
+\newcommand{\nMoneGreedyChrF}{\todo{nMoneGreedyChrF}}
+\newcommand{\nMoneBeamBLEU}{\todo{nMoneBeamBLEU}}
+\newcommand{\nMoneBeamChrF}{\todo{nMoneBeamChrF}}
+\newcommand{\nMtwoBLEU}{\todo{nMtwoBLEU}}
+\newcommand{\nMtwoChrF}{\todo{nMtwoChrF}}
+\newcommand{\nMtwoFtBLEU}{\todo{nMtwoFtBLEU}}
+\newcommand{\nMtwoFtChrF}{\todo{nMtwoFtChrF}}
+\newcommand{\nBeamGain}{\todo{nBeamGain}}
+\newcommand{\nGap}{\todo{nGap}}
+\newcommand{\nAlpha}{\todo{nAlpha}}
+\newcommand{\nMtwoExact}{\todo{nMtwoExact}}
+\newcommand{\nMoneRep}{\todo{nMoneRep}}
+\newcommand{\nMtwoRep}{\todo{nMtwoRep}}
+\newcommand{\nMoneLatin}{\todo{nMoneLatin}}
+\newcommand{\nMtwoLatin}{\todo{nMtwoLatin}}
+\newcommand{\nMoneUnk}{\todo{nMoneUnk}}
+\newcommand{\nMoneLong}{\todo{nMoneLong}}
+\newcommand{\nMtwoLong}{\todo{nMtwoLong}}
+\newcommand{\nBucketShort}{\todo{nBucketShort}}
+\newcommand{\nBucketLong}{\todo{nBucketLong}}
+\newcommand{\nBucketLongN}{\todo{nBucketLongN}}
+\newcommand{\nGPU}{\todo{nGPU}}
+\newcommand{\nMoneMin}{\todo{nMoneMin}}
+\newcommand{\nMtwoFtMin}{\todo{nMtwoFtMin}}
+\newcommand{\nMoneEpochs}{\todo{nMoneEpochs}}
+\newcommand{\nMoneBestEpoch}{\todo{nMoneBestEpoch}}
+\newcommand{\nMoneParams}{\todo{nMoneParams}}
+\newcommand{\nMtwoParams}{\todo{nMtwoParams}}
+\newcommand{\nSeed}{\todo{nSeed}}
+\newcommand{\nTimeMin}{\todo{nTimeMin}}
+\IfFileExists{../../tables/C1_numbers.tex}{\input{../../tables/C1_numbers.tex}}{\IfFileExists{tables/C1_numbers.tex}{\input{tables/C1_numbers.tex}}{}}
+
+\begin{document}
+\twocolumn[{\begin{center}
+{\scshape\footnotesize The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[3pt]
+{\Large\bfseries Task C1: English-to-Urdu Neural Machine Translation (OPUS-100)}\\[3pt]
+{\normalsize \studentname \quad$|$\quad Roll No. \rollno \quad$|$\quad Section \sectionname}\\[2pt]
+{\footnotesize Repository: \texttt{https://github.com/\ghuser/AI101-ML-Assignment-\rollno} \quad$|$\quad Instructor: Dr. Muhammad Awais, AI Architect}
+\end{center}\vspace{2pt}}]
+
+\section{Introduction}
+\hint{Why English-to-Urdu MT matters, what you did, main finding in one sentence.}
+Urdu has more than 200 million speakers but far less parallel text and tooling than European languages, so English--Urdu machine translation is a useful low-resource test case. We clean the noisy OPUS-100 English--Urdu corpus~\cite{opus100}, train a GRU encoder--decoder with Bahdanau attention~\cite{bahdanau} on \nTrainSub\ pairs, and compare it with the pre-trained MarianMT model \texttt{opus-mt-en-ur}~\cite{opusmt}. On the 2,000 test pairs our model reaches BLEU \nMoneBeamBLEU\ (beam search) against \nMtwoBLEU\ for the pre-trained model. \todo{check this sentence against your table and rewrite in your words}
+
+\section{Problem Statement}
+Given an English sentence $\mathbf{x}=(x_1,\dots,x_n)$, generate its Urdu translation $\mathbf{y}=(y_1,\dots,y_m)$. This is supervised sequence-to-sequence learning (text$\to$text). Quality is measured with corpus-level sacreBLEU~\cite{sacrebleu} and chrF~\cite{chrf} against the single reference translation. Urdu is written right-to-left, uses subject--object--verb order (English is SVO) and has rich morphology, so word-for-word translation fails. The corpus is noisy (subtitles, software localisation, web), only one reference exists per sentence, and compute is limited to a free GPU. \todo{add one sentence on who would use such a system}
+
+\section{Dataset Used}
+OPUS-100 English--Urdu~\cite{opus100} (Hugging Face \texttt{Helsinki-NLP/opus-100}, config \texttt{en-ur}) has \nRawTrain\ training pairs and 2,000 validation and 2,000 test pairs. We remove empty pairs, duplicates, targets without Urdu (Arabic) script, sentences longer than 30 words and pairs with a word-length ratio above 3 (Table~\ref{tab:clean}); \nCleanTrain\ training pairs (\nCleanPct) survive, from which we draw a random subset of \nTrainSub\ pairs with seed \nSeed. The same filters are applied to validation; the test set is \emph{not} filtered, so all \nTest\ test pairs are scored. \todo{state the licence from the Hugging Face dataset card}
+\begin{table}[t]\caption{Training pairs remaining after each cleaning filter (validation and test counts for comparison; the test set is not filtered).}\label{tab:clean}\centering\small\resizebox{\columnwidth}{!}{\tabin{C1_cleaning}}\end{table}
+
+\section{Dataset Statistics}
+Table~\ref{tab:stats} gives sentence lengths, vocabulary sizes and the test out-of-vocabulary (OOV) rate of a word-level vocabulary built on the training subset; Fig.~\ref{fig:eda} shows the length distributions.
+\begin{table}[t]\caption{Dataset statistics (training subset unless stated).}\label{tab:stats}\centering\small\resizebox{\columnwidth}{!}{\tabin{C1_stats}}\end{table}
+\begin{figure}[t]\centering\figin[0.85\columnwidth]{C1_eda}\caption{English and Urdu sentence lengths in the cleaned training subset.}\label{fig:eda}\end{figure}
+
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised sequence-to-sequence learning. \textbf{Model 1} is a bidirectional-GRU encoder and a GRU decoder with Bahdanau additive attention~\cite{bahdanau}, trained from scratch with teacher forcing and early stopping on validation loss; we decode it greedily and with beam search ($k=4$). \textbf{Model 2} is the pre-trained transformer \texttt{Helsinki-NLP/opus-mt-en-ur}~\cite{opusmt,marian}, evaluated as released (beam 4) and after an optional one-epoch fine-tune on the same training subset. \textbf{Tokenisation:} SentencePiece BPE~\cite{spm} with about 8k pieces per language (\nSPMVocab), learned on the training subset only. A capped word vocabulary would leave many inflected Urdu forms as \texttt{<unk>} (word OOV EN/UR: \nOOVEn/\nOOVUr), whereas sub-words cover them and keep the output layer small.
+\subsection{Data Split Approach}
+Official OPUS-100 splits. All preprocessing (cleaning rules, BPE models) is fitted on training data only. Validation loss drives early stopping, and the beam length-normalisation exponent $\alpha$ is chosen on 500 validation pairs (chosen $\alpha=$\,\nAlpha; tuning log in the repository). The test set is used once, at the end. Seed \nSeed\ for NumPy, PyTorch and sampling.
+\subsection{Parameter Settings}
+\begin{table}[t]\caption{Model and training settings. Hardware: \nGPU. Model 1: \nMoneMin\ min, \nMoneEpochs\ epochs (best \nMoneBestEpoch). Model 2 fine-tuning: \nMtwoFtMin\ min. Whole notebook: \nTimeMin\ min.}\label{tab:params}\centering\scriptsize\tabin{C1_params}\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+\begin{table}[t]\caption{Test-set sacreBLEU and chrF (\nTest\ pairs). Len.\ ratio = system/reference length. Best in bold.}\label{tab:res}\centering\small\resizebox{\columnwidth}{!}{\tabin{C1_results}}\end{table}
+\begin{figure}[t]\centering\figin[0.85\columnwidth]{C1_loss}\caption{Training and validation loss.}\label{fig:loss}\end{figure}
+\begin{figure}[t]\centering\figin[0.85\columnwidth]{C1_bleu_length}\caption{Test BLEU by English source length.}\label{fig:len}\end{figure}
+\begin{table}[t]\caption{Automatic error indicators on the test set (\% of outputs).}\label{tab:err}\centering\scriptsize\resizebox{\columnwidth}{!}{\tabin{C1_errors}}\end{table}
+\begin{figure*}[t]\centering\figin[0.95\textwidth]{C1_attention}\caption{Model 1 attention weights for two test sentences (rows: generated Urdu pieces, columns: English pieces).}\label{fig:att}\end{figure*}
+\begin{figure*}[t]\centering\figin[0.95\textwidth]{C1_examples}\caption{Ten test examples: source, reference, Model 1 (beam 4) and Model 2 (pre-trained).}\label{fig:ex}\end{figure*}
+\subsection{Analysis}
+\hint{Answer ALL: (1) Gap between Model 1 and Model 2 (\nGap\ BLEU) and why; contamination: \nTestInTrain\ of test sources also occur in OPUS-100 train, Model 2 reproduces \nMtwoExact\ of references exactly, and OPUS-MT was trained on OPUS data. (2) Which errors dominate: repetition (\nMoneRep\ vs \nMtwoRep), untranslated Latin words (\nMoneLatin\ vs \nMtwoLatin), unk (\nMoneUnk), over-long outputs (\nMoneLong\ vs \nMtwoLong); judge word order by hand from Fig.~\ref{fig:ex}. (3) Length: Model 1 BLEU \nBucketShort\ for 1--10 words vs \nBucketLong\ for $>$30 words (\nBucketLongN\ sentences, never seen in training); beam vs greedy: \nBeamGain\ BLEU. (4) Limitations: one reference, noisy test set, 80k pairs, BLEU on Urdu tokenisation.}
+\todo{Your text.}
+
+\section{Conclusion}
+\todo{Your text.}
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to write the notebook code and the LaTeX report template, to run a small CPU sanity check of the notebook, and to draft text that I then rewrote \todo{confirm and add anything else}. The following parts were generated or substantially assisted by AI: \todo{list the notebook cells and report sections that started from AI output}. I verified this content by running every notebook cell myself on a GPU, reading the code line by line, and checking every number in this report against my notebook output. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+\hint{Edit this so it is TRUE for you. If you used no AI tools, replace the whole paragraph by: ``No generative AI tools were used in preparing this task.''}
+
+\begin{thebibliography}{9}\small
+\bibitem{opus100} B.~Zhang, P.~Williams, I.~Titov and R.~Sennrich, ``Improving massively multilingual neural machine translation and zero-shot translation,'' in \textit{ACL}, 2020. Dataset: \url{https://huggingface.co/datasets/Helsinki-NLP/opus-100}
+\bibitem{opusmt} J.~Tiedemann and S.~Thottingal, ``OPUS-MT -- Building open translation services for the world,'' in \textit{EAMT}, 2020. Model: \url{https://huggingface.co/Helsinki-NLP/opus-mt-en-ur}
+\bibitem{marian} M.~Junczys-Dowmunt \textit{et al.}, ``Marian: Fast neural machine translation in C++,'' in \textit{ACL System Demonstrations}, 2018.
+\bibitem{bahdanau} D.~Bahdanau, K.~Cho and Y.~Bengio, ``Neural machine translation by jointly learning to align and translate,'' in \textit{ICLR}, 2015.
+\bibitem{spm} T.~Kudo and J.~Richardson, ``SentencePiece: A simple and language independent subword tokenizer and detokenizer for neural text processing,'' in \textit{EMNLP System Demonstrations}, 2018.
+\bibitem{sacrebleu} M.~Post, ``A call for clarity in reporting BLEU scores,'' in \textit{WMT}, 2018.
+\bibitem{chrf} M.~Popovi\'c, ``chrF: character n-gram F-score for automatic MT evaluation,'' in \textit{WMT}, 2015.
+\bibitem{hf} T.~Wolf \textit{et al.}, ``Transformers: State-of-the-art natural language processing,'' in \textit{EMNLP System Demonstrations}, 2020.
+\end{thebibliography}
+\end{document}
