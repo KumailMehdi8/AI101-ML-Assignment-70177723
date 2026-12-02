@@ -1,0 +1,266 @@
+{
+  "n_raw": 129971,
+  "n_dup": 9983,
+  "n_dup_desc_raw": 10016,
+  "n_dup_desc_left": 33,
+  "corr_points_logprice": 0.6176595850444354,
+  "corr_points_words": 0.5218297932715018,
+  "price_missing_pct": 6.996532986631997,
+  "top10_countries": {
+    "US": 50457,
+    "France": 20353,
+    "Italy": 17940,
+    "Spain": 6116,
+    "Portugal": 5256,
+    "Chile": 4184,
+    "Argentina": 3544,
+    "Austria": 3034,
+    "Australia": 2197,
+    "Germany": 1992
+  },
+  "top10_varieties": {
+    "Pinot Noir": 12278,
+    "Chardonnay": 10868,
+    "Cabernet Sauvignon": 8840,
+    "Red Blend": 8243,
+    "Bordeaux-style Red Blend": 6471,
+    "Riesling": 4773,
+    "Sauvignon Blanc": 4575,
+    "Syrah": 3828,
+    "Ros\u00e9": 3220,
+    "Merlot": 2896
+  },
+  "seed": 42,
+  "best_model": "Ridge",
+  "test": {
+    "Mean baseline": {
+      "MAE": 2.529015116297716,
+      "RMSE": 3.0923398659271797,
+      "R2": -6.574706050477275e-06
+    },
+    "Ridge": {
+      "MAE": 1.1471455781715534,
+      "RMSE": 1.4681218944292425,
+      "R2": 0.7746006560869043
+    },
+    "Linear SVR": {
+      "MAE": 1.160769959014515,
+      "RMSE": 1.49045255448213,
+      "R2": 0.7676916992554871
+    },
+    "LightGBM": {
+      "MAE": 1.2002098911392654,
+      "RMSE": 1.5433734884755321,
+      "R2": 0.7509018579164702
+    }
+  },
+  "val_rmse": {
+    "Mean baseline": 3.0765949886322206,
+    "Ridge": 1.470149743551002,
+    "Linear SVR": 1.4928027640246575,
+    "LightGBM": 1.5421761855090408
+  },
+  "params": {
+    "Mean baseline": {},
+    "Ridge": {
+      "alpha": "3"
+    },
+    "Linear SVR": {
+      "C": "0.1"
+    },
+    "LightGBM": {
+      "learning_rate": "0.2",
+      "num_leaves": "127",
+      "trees": "126"
+    }
+  },
+  "ablation": [
+    {
+      "Model": "Ridge",
+      "Features": "metadata",
+      "#feat.": 226,
+      "MAE": 1.82769,
+      "RMSE": 2.31182,
+      "$R^2$": 0.4411,
+      "params": "{'alpha': 1}"
+    },
+    {
+      "Model": "Ridge",
+      "Features": "text",
+      "#feat.": 20001,
+      "MAE": 1.29734,
+      "RMSE": 1.65301,
+      "$R^2$": 0.71426,
+      "params": "{'alpha': 3}"
+    },
+    {
+      "Model": "Ridge",
+      "Features": "combined",
+      "#feat.": 20227,
+      "MAE": 1.14715,
+      "RMSE": 1.46812,
+      "$R^2$": 0.7746,
+      "params": "{'alpha': 3}"
+    },
+    {
+      "Model": "Linear SVR",
+      "Features": "metadata",
+      "#feat.": 226,
+      "MAE": 1.82194,
+      "RMSE": 2.31839,
+      "$R^2$": 0.43792,
+      "params": "{'C': 0.3}"
+    },
+    {
+      "Model": "Linear SVR",
+      "Features": "text",
+      "#feat.": 20001,
+      "MAE": 1.31563,
+      "RMSE": 1.67398,
+      "$R^2$": 0.70696,
+      "params": "{'C': 0.3}"
+    },
+    {
+      "Model": "Linear SVR",
+      "Features": "combined",
+      "#feat.": 20227,
+      "MAE": 1.16077,
+      "RMSE": 1.49045,
+      "$R^2$": 0.76769,
+      "params": "{'C': 0.1}"
+    },
+    {
+      "Model": "LightGBM",
+      "Features": "metadata",
+      "#feat.": 226,
+      "MAE": 1.75012,
+      "RMSE": 2.22333,
+      "$R^2$": 0.48307,
+      "params": "{'learning_rate': 0.2, 'num_leaves': 127, 'trees': 186}"
+    },
+    {
+      "Model": "LightGBM",
+      "Features": "text",
+      "#feat.": 1001,
+      "MAE": 1.43247,
+      "RMSE": 1.82765,
+      "$R^2$": 0.65069,
+      "params": "{'learning_rate': 0.2, 'num_leaves': 127, 'trees': 97}"
+    },
+    {
+      "Model": "LightGBM",
+      "Features": "combined",
+      "#feat.": 1227,
+      "MAE": 1.20021,
+      "RMSE": 1.54337,
+      "$R^2$": 0.7509,
+      "params": "{'learning_rate': 0.2, 'num_leaves': 127, 'trees': 126}"
+    }
+  ],
+  "bands": [
+    {
+      "Band": "80--84",
+      "n": 1216,
+      "MAE baseline": 5.29506,
+      "MAE Ridge": 1.49299,
+      "Mean residual": 1.18944
+    },
+    {
+      "Band": "85--89",
+      "n": 6248,
+      "MAE baseline": 1.49647,
+      "MAE Ridge": 1.02201,
+      "Mean residual": 0.29233
+    },
+    {
+      "Band": "90--94",
+      "n": 4299,
+      "MAE baseline": 2.98943,
+      "MAE Ridge": 1.18684,
+      "Mean residual": -0.6972
+    },
+    {
+      "Band": "95--100",
+      "n": 236,
+      "MAE baseline": 7.22616,
+      "MAE Ridge": 1.95509,
+      "Mean residual": -1.7504
+    }
+  ],
+  "dedup_experiment": [
+    {
+      "setting": "De-duplicated (our setting)",
+      "n test": 11999,
+      "MAE": 1.14715,
+      "RMSE": 1.46812,
+      "R2": 0.7746
+    },
+    {
+      "setting": "Raw file, whole test",
+      "n test": 12998,
+      "MAE": 1.1408,
+      "RMSE": 1.45256,
+      "R2": 0.77687
+    },
+    {
+      "setting": "Raw: test rows with a copy in train",
+      "n test": 1573,
+      "MAE": 1.0007,
+      "RMSE": 1.26672,
+      "R2": 0.7039
+    },
+    {
+      "setting": "Raw: test rows without a copy",
+      "n test": 11425,
+      "MAE": 1.16009,
+      "RMSE": 1.47632,
+      "R2": 0.7823
+    }
+  ],
+  "leak_share_pct": 12.101861824896137,
+  "words_up": {
+    "gorgeous": 6.3730998039245605,
+    "beautiful": 5.904799938201904,
+    "delicious": 5.6793999671936035,
+    "complex": 5.51669979095459,
+    "superb": 5.429100036621094,
+    "impressive": 4.884900093078613,
+    "beautifully": 4.6219000816345215,
+    "92": 4.577899932861328,
+    "94": 4.577199935913086,
+    "rich": 4.4268999099731445,
+    "long": 4.356599807739258,
+    "93": 4.330399990081787,
+    "opulent": 4.321700096130371,
+    "stunning": 4.285299777984619,
+    "barrel sample": 4.193399906158447,
+    "tremendous": 4.013599872589111,
+    "wonderful": 3.8849000930786133,
+    "96": 3.8427000045776367,
+    "elegant": 3.8132998943328857,
+    "brilliant": 3.7709999084472656
+  },
+  "words_down": {
+    "lacks": -5.892399787902832,
+    "sour": -4.762800216674805,
+    "strange": -4.229400157928467,
+    "odd": -4.226900100708008,
+    "bitter": -3.8433001041412354,
+    "watery": -3.8315999507904053,
+    "weird": -3.724900007247925,
+    "flat": -3.6953999996185303,
+    "simple": -3.5309998989105225,
+    "vegetal": -3.511199951171875,
+    "oxidized": -3.4962000846862793,
+    "lacking": -3.4535999298095703,
+    "lack": -3.3234000205993652,
+    "rough": -3.2716000080108643,
+    "awkward": -3.260699987411499,
+    "disappointing": -3.248300075531006,
+    "weak": -3.245800018310547,
+    "mealy": -3.2291998863220215,
+    "puckering": -3.2269999980926514,
+    "weedy": -3.2188000679016113
+  },
+  "runtime_min": 8.071728912989299
+}

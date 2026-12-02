@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrr}
+\toprule
+Ridge evaluated on & n test & MAE & RMSE & $R^2$ \\
+\midrule
+De-duplicated (our setting) & 11,999 & 1.147 & 1.468 & 0.775 \\
+Raw file, whole test & 12,998 & 1.141 & 1.453 & 0.777 \\
+Raw: test rows with a copy in train & 1,573 & 1.001 & 1.267 & 0.704 \\
+Raw: test rows without a copy & 11,425 & 1.160 & 1.476 & 0.782 \\
+\bottomrule
+\end{tabular}

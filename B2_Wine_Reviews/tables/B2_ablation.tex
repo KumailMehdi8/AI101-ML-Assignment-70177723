@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrr}
+\toprule
+Model / features & \#feat. & MAE & RMSE & $R^2$ \\
+\midrule
+Ridge / metadata & 226 & 1.828 & 2.312 & 0.441 \\
+Ridge / text & 20,001 & 1.297 & 1.653 & 0.714 \\
+Ridge / combined & 20,227 & \textbf{1.147} & \textbf{1.468} & \textbf{0.775} \\
+Linear SVR / metadata & 226 & 1.822 & 2.318 & 0.438 \\
+Linear SVR / text & 20,001 & 1.316 & 1.674 & 0.707 \\
+Linear SVR / combined & 20,227 & 1.161 & 1.490 & 0.768 \\
+LightGBM / metadata & 226 & 1.750 & 2.223 & 0.483 \\
+LightGBM / text & 1,001 & 1.432 & 1.828 & 0.651 \\
+LightGBM / combined & 1,227 & 1.200 & 1.543 & 0.751 \\
+\bottomrule
+\end{tabular}
