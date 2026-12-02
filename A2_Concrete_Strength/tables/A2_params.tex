@@ -1,0 +1,11 @@
+\begin{tabular}{@{}p{1.45cm}p{3.6cm}p{2.85cm}@{}}
+\toprule
+Model & Search space & Selected (raw + eng.) \\
+\midrule
+Linear Regression & none (closed form) & -- \\
+Poly + Ridge & degree $\in$ \{2, 3\}; $\alpha$ $\in$ \{0.01, 0.1, 1, 10, 100\} & degree=3, $\alpha$=10 \\
+Random Forest & trees $\in$ \{200, 500\}; depth $\in$ \{None, 10, 20\}; leaf $\in$ \{1, 2\} & depth=None, leaf=1, trees=500 \\
+Gradient Boosting & trees $\in$ \{300, 600, 1000\}; lr $\in$ \{0.05, 0.1\}; depth $\in$ \{3, 4, 5\} & lr=0.1, depth=4, trees=300 \\
+MLP & hidden $\in$ \{(64,), (128, 64), (64, 64, 32)\}; $\alpha$ $\in$ \{0.0001, 0.001, 0.01\} & $\alpha$=0.0001, hidden=(128, 64) \\
+\bottomrule
+\end{tabular}
