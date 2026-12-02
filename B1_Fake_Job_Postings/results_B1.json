@@ -1,0 +1,174 @@
+{
+  "median_words": {
+    "real": 371.0,
+    "fraud": 241.0
+  },
+  "fraud_rate_by_logo": {
+    "0": 15.92896174863388,
+    "1": 1.990154711673699
+  },
+  "fraud_rate_by_employment": {
+    "Contract": 2.8871391076115485,
+    "Full-time": 4.216867469879518,
+    "Other": 6.607929515418502,
+    "Part-time": 9.284818067754077,
+    "Temporary": 0.8298755186721992,
+    "missing": 6.943244021895707
+  },
+  "seed": 42,
+  "best_model": "Linear SVM",
+  "test": {
+    "Logistic Regression": {
+      "Precision": 0.9528301886792453,
+      "Recall": 0.7769230769230769,
+      "F1": 0.8559322033898306,
+      "PR-AUC": 0.9495432993998133,
+      "ROC-AUC": 0.9921961659030625,
+      "Accuracy": 0.9873228933631618,
+      "TP": 101,
+      "FP": 5,
+      "FN": 29,
+      "TN": 2547
+    },
+    "Linear SVM": {
+      "Precision": 0.9380530973451328,
+      "Recall": 0.8153846153846154,
+      "F1": 0.8724279835390947,
+      "PR-AUC": 0.948175941905553,
+      "ROC-AUC": 0.9915119363395225,
+      "Accuracy": 0.988441461595824,
+      "TP": 106,
+      "FP": 7,
+      "FN": 24,
+      "TN": 2545
+    },
+    "LightGBM": {
+      "Precision": 0.9824561403508771,
+      "Recall": 0.8615384615384616,
+      "F1": 0.9180327868852459,
+      "PR-AUC": 0.9581154570349169,
+      "ROC-AUC": 0.9946979744393537,
+      "Accuracy": 0.9925428784489188,
+      "TP": 112,
+      "FP": 2,
+      "FN": 18,
+      "TN": 2550
+    }
+  },
+  "params": {
+    "Logistic Regression": {
+      "C": "100"
+    },
+    "Linear SVM": {
+      "C": "1"
+    },
+    "LightGBM": {
+      "learning_rate": "0.1",
+      "num_leaves": "31"
+    }
+  },
+  "threshold": {
+    "Logistic Regression": 0.8500343060992044,
+    "Linear SVM": 0.19286627267613232,
+    "LightGBM": 0.38697324460300137
+  },
+  "ablation": [
+    {
+      "Model": "Linear SVM",
+      "Features": "structured",
+      "#feat.": 168,
+      "Precision": 0.43204,
+      "Recall": 0.68462,
+      "F1": 0.52976,
+      "PR-AUC": 0.49902,
+      "ROC-AUC": 0.93766
+    },
+    {
+      "Model": "Linear SVM",
+      "Features": "text",
+      "#feat.": 20000,
+      "Precision": 0.96296,
+      "Recall": 0.8,
+      "F1": 0.87395,
+      "PR-AUC": 0.93495,
+      "ROC-AUC": 0.98812
+    },
+    {
+      "Model": "Linear SVM",
+      "Features": "combined",
+      "#feat.": 20168,
+      "Precision": 0.93805,
+      "Recall": 0.81538,
+      "F1": 0.87243,
+      "PR-AUC": 0.94818,
+      "ROC-AUC": 0.99151
+    }
+  ],
+  "imbalance": [
+    {
+      "Model": "Logistic Regression",
+      "Class weights": "no",
+      "Val F1": 0.9,
+      "Test F1": 0.86555,
+      "Test PR-AUC": 0.94869
+    },
+    {
+      "Model": "Logistic Regression",
+      "Class weights": "yes",
+      "Val F1": 0.9,
+      "Test F1": 0.85593,
+      "Test PR-AUC": 0.94954
+    },
+    {
+      "Model": "Linear SVM",
+      "Class weights": "no",
+      "Val F1": 0.9,
+      "Test F1": 0.875,
+      "Test PR-AUC": 0.95116
+    },
+    {
+      "Model": "Linear SVM",
+      "Class weights": "yes",
+      "Val F1": 0.89796,
+      "Test F1": 0.87243,
+      "Test PR-AUC": 0.94818
+    }
+  ],
+  "always_real_acc": 0.9515287099179717,
+  "n_dup_text": 1887,
+  "top_fraud_ngrams": [
+    "link urltoken",
+    "accion",
+    "money",
+    "timejob",
+    "link",
+    "high school",
+    "aptitude staffing",
+    "tester",
+    "earn",
+    "hotel",
+    "novation",
+    "rn",
+    "aptitude",
+    "sigma",
+    "leveraging career"
+  ],
+  "top_real_ngrams": [
+    "companies",
+    "client",
+    "english",
+    "fun",
+    "comfortable",
+    "custom",
+    "reliable",
+    "procedures",
+    "expected",
+    "prepare",
+    "50",
+    "software",
+    "know",
+    "allied",
+    "entering"
+  ],
+  "runtime_min": 7.561190780003866
+}

@@ -1,0 +1,51 @@
+,tfidf_top,struct_top
+tfidf__link urltoken,11.30810285748066,
+tfidf__accion,9.517364167245251,
+tfidf__money,8.376241421227872,
+tfidf__timejob,8.252554684364213,
+tfidf__link,7.113529929463791,
+tfidf__high school,6.962468783540879,
+tfidf__aptitude staffing,6.942535894690508,
+tfidf__tester,6.146419653618964,
+tfidf__earn,6.121555691085453,
+tfidf__hotel,6.016024294359271,
+tfidf__novation,6.004174608221457,
+tfidf__rn,5.835251944952336,
+tfidf__aptitude,5.672389859400039,
+tfidf__sigma,5.540396874681105,
+tfidf__leveraging career,5.495401513024461,
+tfidf__type,5.378276010832208,
+tfidf__time time,5.36530192251039,
+tfidf__club,5.215592808481094,
+tfidf__alliance,5.177546378903506,
+tfidf__industry,5.147860220501002,
+tfidf__wages,5.094549820509633,
+tfidf__daily,5.078361956025536,
+tfidf__administrative,5.023626316673909,
+tfidf__cash,5.008736738513764,
+tfidf__process provide,5.005191028351468,
+cat__industry_Broadcast Media,,4.189322200416778
+cat__industry_Media Production,,3.9637709193110844
+cat__industry_Accounting,,3.5556551359082933
+cat__country_EE,,3.2421852250848575
+cat__industry_Oil & Energy,,3.2140989693733846
+cat__country_PL,,2.8087723975980676
+cat__country_US,,2.577379799590015
+cat__industry_Design,,2.3108740884830583
+cat__function_Project Management,,2.269994678098392
+cat__function_Administrative,,2.250699820357594
+cat__country_AU,,2.238016697646958
+cat__industry_Entertainment,,1.9715303125393724
+cat__industry_Hospitality,,1.9314470385819014
+cat__country_ES,,1.8823447440542675
+cat__function_Consulting,,1.8598124004041203
+cat__industry_Airlines/Aviation,,1.8314565210143803
+cat__function_Accounting/Auditing,,1.7880695809038805
+"cat__industry_Leisure, Travel & Tourism",,1.7535125549538526
+cat__function_Information Technology,,1.7199509885475799
+cat__function_Customer Service,,1.652381818129255
+cat__industry_E-Learning,,1.5936524028022239
+cat__function_Business Development,,1.5461194432282754
+cat__function_infrequent_sklearn,,1.441244539305347
+cat__function_Finance,,1.4352995129413408
+cat__industry_Computer & Network Security,,1.365501035975902
