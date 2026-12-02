@@ -1,0 +1,151 @@
+{
+  "pca2_explained": [
+    0.5554430843153997,
+    0.263679804934763
+  ],
+  "top5_features": [
+    "Area",
+    "ConvexArea",
+    "EquivDiameter",
+    "Perimeter",
+    "MinorAxisLength"
+  ],
+  "n_corr_pairs_gt_095": 15,
+  "seed": 42,
+  "best_model": "SVM (RBF)",
+  "best_params": {
+    "C": "1",
+    "gamma": "0.1"
+  },
+  "class_weight_best": null,
+  "test_metrics_best": {
+    "acc": 0.9212598425196851,
+    "macro_f1": 0.9349944621432213,
+    "weighted_f1": 0.9213585662040721
+  },
+  "top_confusions": [
+    [
+      "DERMASON",
+      "SIRA",
+      43
+    ],
+    [
+      "SIRA",
+      "DERMASON",
+      39
+    ],
+    [
+      "DERMASON",
+      "SEKER",
+      9
+    ],
+    [
+      "SEKER",
+      "SIRA",
+      8
+    ],
+    [
+      "SIRA",
+      "HOROZ",
+      8
+    ],
+    [
+      "BARBUNYA",
+      "CALI",
+      7
+    ]
+  ],
+  "imbalance": {
+    "Accuracy (None)": {
+      "Gradient Boosting": 0.92126,
+      "Logistic Regression": 0.92175,
+      "Random Forest": 0.9188,
+      "SVM (RBF)": 0.92126
+    },
+    "Accuracy (balanced)": {
+      "Gradient Boosting": 0.91732,
+      "Logistic Regression": 0.91732,
+      "Random Forest": 0.91683,
+      "SVM (RBF)": 0.92077
+    },
+    "Macro-F1 (None)": {
+      "Gradient Boosting": 0.93463,
+      "Logistic Regression": 0.93522,
+      "Random Forest": 0.93194,
+      "SVM (RBF)": 0.93499
+    },
+    "Macro-F1 (balanced)": {
+      "Gradient Boosting": 0.93025,
+      "Logistic Regression": 0.93271,
+      "Random Forest": 0.93167,
+      "SVM (RBF)": 0.93466
+    },
+    "d Macro-F1": {
+      "Gradient Boosting": -0.00438,
+      "Logistic Regression": -0.00251,
+      "Random Forest": -0.00027,
+      "SVM (RBF)": -0.00033
+    },
+    "d Accuracy": {
+      "Gradient Boosting": -0.00394,
+      "Logistic Regression": -0.00443,
+      "Random Forest": -0.00197,
+      "SVM (RBF)": -0.00049
+    }
+  },
+  "pca_k": [
+    {
+      "k": 1,
+      "val_macro_f1": 0.60024,
+      "test_macro_f1": 0.61372,
+      "cum_var": 0.55544
+    },
+    {
+      "k": 2,
+      "val_macro_f1": 0.87214,
+      "test_macro_f1": 0.86009,
+      "cum_var": 0.81912
+    },
+    {
+      "k": 3,
+      "val_macro_f1": 0.88735,
+      "test_macro_f1": 0.88478,
+      "cum_var": 0.89939
+    },
+    {
+      "k": 4,
+      "val_macro_f1": 0.89738,
+      "test_macro_f1": 0.89397,
+      "cum_var": 0.95068
+    },
+    {
+      "k": 6,
+      "val_macro_f1": 0.93653,
+      "test_macro_f1": 0.93461,
+      "cum_var": 0.98904
+    },
+    {
+      "k": 8,
+      "val_macro_f1": 0.93953,
+      "test_macro_f1": 0.93532,
+      "cum_var": 0.99931
+    },
+    {
+      "k": 12,
+      "val_macro_f1": 0.93953,
+      "test_macro_f1": 0.93499,
+      "cum_var": 0.99999
+    },
+    {
+      "k": 16,
+      "val_macro_f1": 0.93953,
+      "test_macro_f1": 0.93499,
+      "cum_var": 1.0
+    }
+  ],
+  "k98": 6,
+  "n_raw": 13611,
+  "n_clean": 13543,
+  "n_dup": 68,
+  "runtime_min": 13.46328243414561
+}

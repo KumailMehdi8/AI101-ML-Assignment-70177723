@@ -1,0 +1,73 @@
+model,class_weight,params,val_macro_f1,val_acc,fit_s
+Logistic Regression,None,{'C': 0.01},0.9215034151811002,0.9098966026587888,4.122600555419922
+Logistic Regression,None,{'C': 0.1},0.9272808565624581,0.9172821270310192,2.4039292335510254
+Logistic Regression,None,{'C': 1},0.9301871768927288,0.9202363367799113,2.4714250564575195
+Logistic Regression,None,{'C': 10},0.930520105220831,0.9207287050713934,6.289024591445923
+Logistic Regression,None,{'C': 100},0.9320397892875639,0.9222058099458394,10.257850408554077
+Logistic Regression,balanced,{'C': 0.01},0.9235975955096221,0.9098966026587888,1.712132215499878
+Logistic Regression,balanced,{'C': 0.1},0.9277441388970165,0.9153126538650911,1.501859426498413
+Logistic Regression,balanced,{'C': 1},0.9289113963934897,0.9167897587395372,4.831285238265991
+Logistic Regression,balanced,{'C': 10},0.9279681754957186,0.9153126538650911,2.2452049255371094
+Logistic Regression,balanced,{'C': 100},0.9263763592264876,0.9148202855736091,8.533015966415405
+SVM (RBF),None,"{'C': 1, 'gamma': 'scale'}",0.9385511464157835,0.9281142294436239,3.093946695327759
+SVM (RBF),None,"{'C': 1, 'gamma': 0.01}",0.9297628049799487,0.9187592319054653,1.149644374847412
+SVM (RBF),None,"{'C': 1, 'gamma': 0.1}",0.9395278170727862,0.9290989660265879,0.8187811374664307
+SVM (RBF),None,"{'C': 10, 'gamma': 'scale'}",0.93806472615947,0.9281142294436239,0.772911548614502
+SVM (RBF),None,"{'C': 10, 'gamma': 0.01}",0.9379218370739661,0.9281142294436239,0.758286714553833
+SVM (RBF),None,"{'C': 10, 'gamma': 0.1}",0.9368743417265051,0.9271294928606598,0.8111324310302734
+SVM (RBF),None,"{'C': 100, 'gamma': 'scale'}",0.9385452753353293,0.9281142294436239,0.9896323680877686
+SVM (RBF),None,"{'C': 100, 'gamma': 0.01}",0.9373271591752713,0.9276218611521418,0.751833438873291
+SVM (RBF),None,"{'C': 100, 'gamma': 0.1}",0.9361244905721373,0.9246676514032496,1.1053457260131836
+SVM (RBF),balanced,"{'C': 1, 'gamma': 'scale'}",0.9369571345390002,0.9266371245691778,0.9042792320251465
+SVM (RBF),balanced,"{'C': 1, 'gamma': 0.01}",0.9312954360476675,0.9207287050713934,1.165827989578247
+SVM (RBF),balanced,"{'C': 1, 'gamma': 0.1}",0.9386306688632454,0.9281142294436239,1.4159154891967773
+SVM (RBF),balanced,"{'C': 10, 'gamma': 'scale'}",0.937746452889748,0.9271294928606598,1.4543471336364746
+SVM (RBF),balanced,"{'C': 10, 'gamma': 0.01}",0.9357604357551325,0.9256523879862137,1.3240571022033691
+SVM (RBF),balanced,"{'C': 10, 'gamma': 0.1}",0.9383176613485193,0.9286065977351059,0.9052226543426514
+SVM (RBF),balanced,"{'C': 100, 'gamma': 'scale'}",0.9382682962645398,0.9276218611521418,0.9773845672607422
+SVM (RBF),balanced,"{'C': 100, 'gamma': 0.01}",0.9374512949398104,0.9276218611521418,0.8163812160491943
+SVM (RBF),balanced,"{'C': 100, 'gamma': 0.1}",0.9369475490374987,0.9261447562776958,1.0760681629180908
+Random Forest,None,"{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200}",0.9328454287376833,0.9212210733628754,9.30132269859314
+Random Forest,None,"{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 400}",0.933317270207447,0.9212210733628754,17.7644944190979
+Random Forest,None,"{'max_depth': None, 'min_samples_leaf': 3, 'n_estimators': 200}",0.932289782381237,0.9207287050713934,7.60825514793396
+Random Forest,None,"{'max_depth': None, 'min_samples_leaf': 3, 'n_estimators': 400}",0.9314783185837282,0.9197439684884293,29.28126072883606
+Random Forest,None,"{'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200}",0.9325343174629436,0.9217134416543574,15.789611577987671
+Random Forest,None,"{'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 400}",0.934268856371866,0.9236829148202855,16.877387762069702
+Random Forest,None,"{'max_depth': 12, 'min_samples_leaf': 3, 'n_estimators': 200}",0.9314022494863702,0.9197439684884293,6.820416688919067
+Random Forest,None,"{'max_depth': 12, 'min_samples_leaf': 3, 'n_estimators': 400}",0.9312059077198194,0.9197439684884293,15.439490795135498
+Random Forest,None,"{'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200}",0.9337214814425853,0.9222058099458394,9.473572015762329
+Random Forest,None,"{'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 400}",0.9326698606195273,0.9207287050713934,18.719109058380127
+Random Forest,None,"{'max_depth': 24, 'min_samples_leaf': 3, 'n_estimators': 200}",0.9322337179850588,0.9207287050713934,8.947545528411865
+Random Forest,None,"{'max_depth': 24, 'min_samples_leaf': 3, 'n_estimators': 400}",0.9310550847623961,0.9192516001969473,16.600650548934937
+Random Forest,balanced,"{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200}",0.9316223827741555,0.9202363367799113,10.247756481170654
+Random Forest,balanced,"{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 400}",0.9323490416355831,0.9212210733628754,18.700063705444336
+Random Forest,balanced,"{'max_depth': None, 'min_samples_leaf': 3, 'n_estimators': 200}",0.9309918668476677,0.9197439684884293,9.911399126052856
+Random Forest,balanced,"{'max_depth': None, 'min_samples_leaf': 3, 'n_estimators': 400}",0.9317424841246275,0.9207287050713934,18.075356483459473
+Random Forest,balanced,"{'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200}",0.9328830104085745,0.9222058099458394,9.376983165740967
+Random Forest,balanced,"{'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 400}",0.9333144153437523,0.9231905465288035,16.891077280044556
+Random Forest,balanced,"{'max_depth': 12, 'min_samples_leaf': 3, 'n_estimators': 200}",0.9324575793656223,0.9217134416543574,9.214557886123657
+Random Forest,balanced,"{'max_depth': 12, 'min_samples_leaf': 3, 'n_estimators': 400}",0.9327583803320417,0.9222058099458394,16.52765727043152
+Random Forest,balanced,"{'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200}",0.9299453504923182,0.9182668636139832,10.276670694351196
+Random Forest,balanced,"{'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 400}",0.9312421630439743,0.9202363367799113,19.039398193359375
+Random Forest,balanced,"{'max_depth': 24, 'min_samples_leaf': 3, 'n_estimators': 200}",0.9314130271585803,0.9202363367799113,10.062771797180176
+Random Forest,balanced,"{'max_depth': 24, 'min_samples_leaf': 3, 'n_estimators': 400}",0.9317424841246275,0.9207287050713934,17.968177795410156
+Gradient Boosting,None,"{'learning_rate': 0.05, 'max_depth': None, 'max_iter': 200}",0.932148387679189,0.9212210733628754,7.568604469299316
+Gradient Boosting,None,"{'learning_rate': 0.05, 'max_depth': None, 'max_iter': 400}",0.9303655832946003,0.9187592319054653,13.659163236618042
+Gradient Boosting,None,"{'learning_rate': 0.05, 'max_depth': 6, 'max_iter': 200}",0.9314113886861707,0.9202363367799113,6.05138897895813
+Gradient Boosting,None,"{'learning_rate': 0.05, 'max_depth': 6, 'max_iter': 400}",0.9351706911809001,0.9241752831117676,11.985046148300171
+Gradient Boosting,None,"{'learning_rate': 0.1, 'max_depth': None, 'max_iter': 200}",0.931775347652269,0.9207287050713934,6.314421653747559
+Gradient Boosting,None,"{'learning_rate': 0.1, 'max_depth': None, 'max_iter': 400}",0.9311680066192363,0.9197439684884293,11.307167291641235
+Gradient Boosting,None,"{'learning_rate': 0.1, 'max_depth': 6, 'max_iter': 200}",0.9309603469494194,0.9187592319054653,6.597768783569336
+Gradient Boosting,None,"{'learning_rate': 0.1, 'max_depth': 6, 'max_iter': 400}",0.933793058219721,0.9222058099458394,9.53441333770752
+Gradient Boosting,balanced,"{'learning_rate': 0.05, 'max_depth': None, 'max_iter': 200}",0.9325421306029616,0.9207287050713934,7.7419593334198
+Gradient Boosting,balanced,"{'learning_rate': 0.05, 'max_depth': None, 'max_iter': 400}",0.9326995134059849,0.9217134416543574,13.717246770858765
+Gradient Boosting,balanced,"{'learning_rate': 0.05, 'max_depth': 6, 'max_iter': 200}",0.9344365607318016,0.9236829148202855,6.070725440979004
+Gradient Boosting,balanced,"{'learning_rate': 0.05, 'max_depth': 6, 'max_iter': 400}",0.9378431817736542,0.9271294928606598,11.374358415603638
+Gradient Boosting,balanced,"{'learning_rate': 0.1, 'max_depth': None, 'max_iter': 200}",0.9355170858987989,0.9251600196947316,7.645803689956665
+Gradient Boosting,balanced,"{'learning_rate': 0.1, 'max_depth': None, 'max_iter': 400}",0.9333578805667084,0.9217134416543574,11.29369330406189
+Gradient Boosting,balanced,"{'learning_rate': 0.1, 'max_depth': 6, 'max_iter': 200}",0.9329046247160114,0.9217134416543574,5.4554197788238525
+Gradient Boosting,balanced,"{'learning_rate': 0.1, 'max_depth': 6, 'max_iter': 400}",0.9333736592793149,0.9226981782373215,10.695983648300171
+MLP,None,"{'alpha': 0.0001, 'hidden_layer_sizes': (64,)}",0.9375069007899611,0.9266371245691778,13.968722820281982
+MLP,None,"{'alpha': 0.0001, 'hidden_layer_sizes': (128, 64)}",0.930442854889314,0.9187592319054653,46.637773752212524
+MLP,None,"{'alpha': 0.001, 'hidden_layer_sizes': (64,)}",0.9389396232157008,0.9281142294436239,13.839076042175293
+MLP,None,"{'alpha': 0.001, 'hidden_layer_sizes': (128, 64)}",0.9307864831117516,0.9202363367799113,43.38496398925781
