@@ -1,33 +1,33 @@
 task,model,features,class_weight,params,val_macro_f1,fit_s
-5class,Logistic Regression,combined,False,{'C': 0.3},0.3300589187902264,18.578831911087036
-5class,Logistic Regression,combined,False,{'C': 1},0.4095842986159669,32.44526505470276
-5class,Logistic Regression,combined,False,{'C': 3},0.4409413539837799,47.84529399871826
-5class,Logistic Regression,combined,False,{'C': 10},0.45630758917832936,57.19599986076355
-5class,Logistic Regression,combined,True,{'C': 0.3},0.4799885909877218,21.367072582244873
-5class,Logistic Regression,combined,True,{'C': 1},0.49110867945551967,34.584919691085815
-5class,Logistic Regression,combined,True,{'C': 3},0.4952225588079962,57.44773745536804
-5class,Logistic Regression,combined,True,{'C': 10},0.4723845477878412,72.88985323905945
-5class,Linear SVM,combined,False,{'C': 0.03},0.29516559442191526,4.0053534507751465
-5class,Linear SVM,combined,False,{'C': 0.1},0.38839460640563106,6.801409006118774
-5class,Linear SVM,combined,False,{'C': 0.3},0.43385317689223424,15.750369310379028
-5class,Linear SVM,combined,False,{'C': 1},0.4460545186767912,24.89353609085083
-5class,Linear SVM,combined,True,{'C': 0.03},0.473462450557846,5.582574129104614
-5class,Linear SVM,combined,True,{'C': 0.1},0.4914588535958441,11.410559177398682
-5class,Linear SVM,combined,True,{'C': 0.3},0.4790461073903929,12.608272790908813
-5class,Linear SVM,combined,True,{'C': 1},0.4628359785472914,20.7329204082489
-5class,LightGBM,combined,False,{'num_leaves': 15},0.4400191409184999,67.19097709655762
-5class,LightGBM,combined,False,{'num_leaves': 31},0.44159686595057224,125.62967896461487
-5class,LightGBM,combined,True,{'num_leaves': 15},0.4836999863269327,79.69946670532227
-5class,LightGBM,combined,True,{'num_leaves': 31},0.46842610056751344,141.18405985832214
-5class,Logistic Regression,structured,True,{'C': 0.3},0.21299606153434908,1.0895144939422607
-5class,Logistic Regression,structured,True,{'C': 1},0.21224792768125322,1.5705809593200684
-5class,Logistic Regression,structured,True,{'C': 3},0.21288548210285577,2.158991575241089
-5class,Logistic Regression,structured,True,{'C': 10},0.21267173409157306,1.9643383026123047
-5class,Logistic Regression,text,True,{'C': 0.3},0.477653211904848,7.103553771972656
-5class,Logistic Regression,text,True,{'C': 1},0.48947420319648643,10.576390743255615
-5class,Logistic Regression,text,True,{'C': 3},0.4910058078361611,22.333404064178467
-5class,Logistic Regression,text,True,{'C': 10},0.47451143071810886,26.07648754119873
-3class,Logistic Regression,combined,True,{'C': 0.3},0.6605203755770116,9.349603652954102
-3class,Logistic Regression,combined,True,{'C': 1},0.6624962126288555,15.895396947860718
-3class,Logistic Regression,combined,True,{'C': 3},0.6569352229153853,19.907906770706177
-3class,Logistic Regression,combined,True,{'C': 10},0.6450502127773688,27.444495916366577
+5class,Logistic Regression,combined,False,{'C': 0.3},0.3300589187902264,7.969721078872681
+5class,Logistic Regression,combined,False,{'C': 1},0.4095842986159669,12.264026165008545
+5class,Logistic Regression,combined,False,{'C': 3},0.4409413539837799,14.663765907287598
+5class,Logistic Regression,combined,False,{'C': 10},0.45630758917832936,12.67187213897705
+5class,Logistic Regression,combined,True,{'C': 0.3},0.4799885909877218,5.5585832595825195
+5class,Logistic Regression,combined,True,{'C': 1},0.49110867945551967,7.557812452316284
+5class,Logistic Regression,combined,True,{'C': 3},0.4952225588079962,13.317622900009155
+5class,Logistic Regression,combined,True,{'C': 10},0.4723845477878412,22.531869411468506
+5class,Linear SVM,combined,False,{'C': 0.03},0.29516559442191526,1.3209714889526367
+5class,Linear SVM,combined,False,{'C': 0.1},0.38839460640563106,2.512053966522217
+5class,Linear SVM,combined,False,{'C': 0.3},0.43385317689223424,4.823194980621338
+5class,Linear SVM,combined,False,{'C': 1},0.4460545186767912,11.060325622558594
+5class,Linear SVM,combined,True,{'C': 0.03},0.473462450557846,1.5248878002166748
+5class,Linear SVM,combined,True,{'C': 0.1},0.4914588535958441,3.3419392108917236
+5class,Linear SVM,combined,True,{'C': 0.3},0.4790461073903929,5.461568117141724
+5class,Linear SVM,combined,True,{'C': 1},0.4628359785472914,11.087657928466797
+5class,LightGBM,combined,False,{'num_leaves': 15},0.4400191409184999,40.62007474899292
+5class,LightGBM,combined,False,{'num_leaves': 31},0.44159686595057224,49.820441007614136
+5class,LightGBM,combined,True,{'num_leaves': 15},0.4836999863269327,34.068870306015015
+5class,LightGBM,combined,True,{'num_leaves': 31},0.46842610056751344,40.72721028327942
+5class,Logistic Regression,structured,True,{'C': 0.3},0.21299606153434908,0.32172632217407227
+5class,Logistic Regression,structured,True,{'C': 1},0.21224792768125322,0.3781099319458008
+5class,Logistic Regression,structured,True,{'C': 3},0.21288548210285577,0.49486327171325684
+5class,Logistic Regression,structured,True,{'C': 10},0.21267173409157306,0.5051958560943604
+5class,Logistic Regression,text,True,{'C': 0.3},0.477653211904848,2.0300333499908447
+5class,Logistic Regression,text,True,{'C': 1},0.48947420319648643,4.383435487747192
+5class,Logistic Regression,text,True,{'C': 3},0.4910058078361611,6.651539325714111
+5class,Logistic Regression,text,True,{'C': 10},0.47451143071810886,7.800374269485474
+3class,Logistic Regression,combined,True,{'C': 0.3},0.6605203755770116,3.3741204738616943
+3class,Logistic Regression,combined,True,{'C': 1},0.6624962126288555,5.95250129699707
+3class,Logistic Regression,combined,True,{'C': 3},0.6569352229153853,7.89877462387085
+3class,Logistic Regression,combined,True,{'C': 10},0.6450502127773688,10.164118766784668
