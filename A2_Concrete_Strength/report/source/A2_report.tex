@@ -1,0 +1,113 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+% ---- Same layout as the supplied template: A4, two columns, 10 pt, Times -------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.5cm,bottom=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor,microtype,amsmath,amssymb,url}
+\usepackage[font=small,labelsep=colon,skip=3pt]{caption}
+\usepackage[colorlinks=true,urlcolor=black,linkcolor=black,citecolor=black]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\parindent}{1em}\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}\setlength{\floatsep}{5pt plus 2pt minus 2pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\pagestyle{plain}
+
+% ---- 1. FILL IN YOUR DETAILS (only here) ---------------------------------------------------------------
+\newcommand{\studentname}{Kumail Mehdi}
+\newcommand{\rollno}{70177723}
+\newcommand{\sectionname}{B}
+\newcommand{\ghuser}{KumailMehdi8}
+
+% ---- hints and TODO markers -----------------------------------------------------------------------------
+% Set \hintsfalse before you export the final PDF: it hides every grey hint paragraph.
+\newif\ifhints \hintsfalse
+\newcommand{\hint}[1]{\ifhints{\par\color{gray}\itshape\footnotesize #1\par}\fi}
+\newcommand{\todo}[1]{{\bfseries\color{red}[#1]}}          % anything still red in the PDF is not finished
+
+% ---- picks up tables / figures / numbers produced by the notebook ---------------------------------------
+\newcommand{\tabin}[1]{\IfFileExists{../../tables/#1.tex}{\input{../../tables/#1.tex}}{\IfFileExists{tables/#1.tex}{\input{tables/#1.tex}}{\fbox{\footnotesize run the notebook to create tables/#1.tex}}}}
+\newcommand{\figin}[2][\columnwidth]{\IfFileExists{../../figures/#2.pdf}{\includegraphics[width=#1]{../../figures/#2.pdf}}{\IfFileExists{figures/#2.pdf}{\includegraphics[width=#1]{figures/#2.pdf}}{\fbox{\parbox{0.9\columnwidth}{\centering\footnotesize\vspace{1.2cm}run the notebook to create figures/#2.pdf\vspace{1.2cm}}}}}}
+\newcommand{\nBestModel}{\todo{nBestModel}}
+\newcommand{\nBestFeat}{\todo{nBestFeat}}
+\newcommand{\nBestRMSE}{\todo{nBestRMSE}}
+\newcommand{\nBestMAE}{\todo{nBestMAE}}
+\newcommand{\nBestRtwo}{\todo{nBestRtwo}}
+\newcommand{\nBestCVRMSE}{\todo{nBestCVRMSE}}
+\newcommand{\nBestCVStd}{\todo{nBestCVStd}}
+\newcommand{\nLinRMSE}{\todo{nLinRMSE}}
+\newcommand{\nLinRtwo}{\todo{nLinRtwo}}
+\newcommand{\nLinEngRMSE}{\todo{nLinEngRMSE}}
+\newcommand{\nLinEngRtwo}{\todo{nLinEngRtwo}}
+\newcommand{\nHelped}{\todo{nHelped}}
+\newcommand{\nModels}{\todo{nModels}}
+\newcommand{\nYoungMAE}{\todo{nYoungMAE}}
+\newcommand{\nYoungRel}{\todo{nYoungRel}}
+\newcommand{\nMidRel}{\todo{nMidRel}}
+\newcommand{\nOldRel}{\todo{nOldRel}}
+\newcommand{\nTopFeat}{\todo{nTopFeat}}
+\newcommand{\nSecondFeat}{\todo{nSecondFeat}}
+\newcommand{\nAgeSkew}{\todo{nAgeSkew}}
+\newcommand{\nNraw}{\todo{nNraw}}
+\newcommand{\nNclean}{\todo{nNclean}}
+\newcommand{\nNdup}{\todo{nNdup}}
+\newcommand{\nNtrain}{\todo{nNtrain}}
+\newcommand{\nNtest}{\todo{nNtest}}
+\newcommand{\nSeed}{\todo{nSeed}}
+\newcommand{\nTimeMin}{\todo{nTimeMin}}
+\IfFileExists{../../tables/A2_numbers.tex}{\input{../../tables/A2_numbers.tex}}{\IfFileExists{tables/A2_numbers.tex}{\input{tables/A2_numbers.tex}}{}}
+
+\begin{document}
+\twocolumn[{\begin{center}
+{\scshape\footnotesize The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[3pt]
+{\Large\bfseries Task A2: Predicting Concrete Compressive Strength}\\[3pt]
+{\normalsize \studentname \quad$|$\quad Roll No. \rollno \quad$|$\quad Section \sectionname}\\[2pt]
+{\footnotesize Repository: \texttt{https://github.com/\ghuser/AI101-ML-Assignment-\rollno} \quad$|$\quad Instructor: Dr. Muhammad Awais, AI Architect}
+\end{center}\vspace{2pt}}]
+
+\section{Introduction}
+\hint{Context and motivation, what you did, main finding in one sentence.}
+\todo{INTRO}
+
+\section{Problem Statement}
+\hint{Formal definition: input, output, task type, metric, constraints.}
+\todo{PROBLEM}
+
+\section{Dataset Used}
+\hint{Name, source, link, citation, licence; how it was collected; features and target; every cleaning step with counts.}
+\todo{DATASET}
+
+\section{Dataset Statistics}
+\hint{One table and at least one EDA figure.}
+\begin{table}[t]\caption{Dataset statistics.}\label{tab:stats}\centering\small\tabin{A2_stats}\end{table}
+\begin{figure*}[t]\centering\figin[0.9\textwidth]{A2_eda}\caption{EDA on the training split: (a) Pearson correlation of each input with strength, (b) strength vs age, (c) strength vs water/cement ratio.}\label{fig:eda}\end{figure*}
+
+\section{Methodology}
+\subsection{Learning Setting}
+\todo{SETTING}
+\subsection{Data Split Approach}
+\todo{SPLIT}
+\subsection{Parameter Settings}
+\begin{table}[t]\caption{Hyperparameter settings.}\label{tab:params}\centering\scriptsize\tabin{A2_params}\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+\begin{table}[t]\caption{Test-set results.}\label{tab:res}\centering\small\resizebox{\columnwidth}{!}{\tabin{A2_results}}\end{table}
+\begin{table}[t]\caption{Ablation.}\label{tab:abl}\centering\small\resizebox{\columnwidth}{!}{\tabin{A2_ablation}}\end{table}
+\subsection{Analysis}
+\todo{ANALYSIS}
+
+\section{Conclusion}
+\todo{CONCLUSION}
+
+\section*{AI Use Disclosure}
+\todo{DISCLOSURE}
+
+\begin{thebibliography}{9}\small
+\bibitem{yeh} I.-C. Yeh, ``Modeling of strength of high-performance concrete using artificial neural networks,'' \textit{Cement and Concrete Research}, vol. 28, no. 12, pp. 1797--1808, 1998. Dataset: Concrete Compressive Strength, UCI Machine Learning Repository. \url{https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength}
+
+\bibitem{sklearn} F. Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
