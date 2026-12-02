@@ -1,0 +1,322 @@
+{
+  "rating_dist": {
+    "1": 821,
+    "2": 1549,
+    "3": 2823,
+    "4": 4908,
+    "5": 12540
+  },
+  "median_words_by_rating": {
+    "1": 61.0,
+    "2": 66.0,
+    "3": 68.0,
+    "4": 68.0,
+    "5": 59.0
+  },
+  "mean_rating_by_department": {
+    "Bottoms": 4.279,
+    "Dresses": 4.139,
+    "Intimate": 4.271,
+    "Jackets": 4.254,
+    "Tops": 4.158,
+    "Trend": 3.839
+  },
+  "confusion_5x5": [
+    [
+      54,
+      34,
+      34,
+      0,
+      1
+    ],
+    [
+      32,
+      80,
+      94,
+      24,
+      2
+    ],
+    [
+      30,
+      85,
+      188,
+      99,
+      22
+    ],
+    [
+      7,
+      33,
+      112,
+      350,
+      235
+    ],
+    [
+      9,
+      14,
+      39,
+      308,
+      1511
+    ]
+  ],
+  "confusion_3x3": [
+    [
+      215,
+      124,
+      16
+    ],
+    [
+      115,
+      236,
+      73
+    ],
+    [
+      66,
+      216,
+      2336
+    ]
+  ],
+  "seed": 42,
+  "best_config": "Logistic Regression | balanced",
+  "test": {
+    "Logistic Regression | none": {
+      "Accuracy": 0.6458639976449808,
+      "Macro-F1": 0.44584647182130394,
+      "Weighted-F1": 0.630052597323037,
+      "MAE": 0.43832793641448337,
+      "R1": 0.23577235772357724,
+      "R2": 0.22844827586206898,
+      "R3": 0.38443396226415094,
+      "R4": 0.39620081411126185,
+      "R5": 0.8809144072301966
+    },
+    "Logistic Regression | balanced": {
+      "Accuracy": 0.6426258463350015,
+      "Macro-F1": 0.4937760111440861,
+      "Weighted-F1": 0.6491154519663438,
+      "MAE": 0.43332352075360614,
+      "R1": 0.43902439024390244,
+      "R2": 0.3448275862068966,
+      "R3": 0.44339622641509435,
+      "R4": 0.47489823609226595,
+      "R5": 0.8032961190855927
+    },
+    "Linear SVM | none": {
+      "Accuracy": 0.6458639976449808,
+      "Macro-F1": 0.434150162530304,
+      "Weighted-F1": 0.6247922856807496,
+      "MAE": 0.4518692964380336,
+      "R1": 0.21951219512195122,
+      "R2": 0.21120689655172414,
+      "R3": 0.37028301886792453,
+      "R4": 0.37449118046132973,
+      "R5": 0.8958001063264222
+    },
+    "Linear SVM | balanced": {
+      "Accuracy": 0.6567559611421843,
+      "Macro-F1": 0.4853379587401174,
+      "Weighted-F1": 0.6467837354904508,
+      "MAE": 0.4294966146599941,
+      "R1": 0.4715447154471545,
+      "R2": 0.33620689655172414,
+      "R3": 0.4339622641509434,
+      "R4": 0.34599728629579374,
+      "R5": 0.8803827751196173
+    },
+    "LightGBM | none": {
+      "Accuracy": 0.6605828672357963,
+      "Macro-F1": 0.4603102248670156,
+      "Weighted-F1": 0.6381434941838104,
+      "MAE": 0.43008536944362674,
+      "R1": 0.22764227642276422,
+      "R2": 0.24568965517241378,
+      "R3": 0.42452830188679247,
+      "R4": 0.36363636363636365,
+      "R5": 0.9096225412014886
+    },
+    "LightGBM | balanced": {
+      "Accuracy": 0.6161318810715337,
+      "Macro-F1": 0.46810007637420165,
+      "Weighted-F1": 0.626537475879436,
+      "MAE": 0.4745363556078893,
+      "R1": 0.4065040650406504,
+      "R2": 0.33189655172413796,
+      "R3": 0.41037735849056606,
+      "R4": 0.47218453188602444,
+      "R5": 0.7676767676767676
+    }
+  },
+  "val_macro_f1": {
+    "Logistic Regression | none": 0.45630758917832936,
+    "Logistic Regression | balanced": 0.4952225588079962,
+    "Linear SVM | none": 0.4460545186767912,
+    "Linear SVM | balanced": 0.4914588535958441,
+    "LightGBM | none": 0.44159686595057224,
+    "LightGBM | balanced": 0.4836999863269327
+  },
+  "params": {
+    "Logistic Regression | none": {
+      "C": "10"
+    },
+    "Logistic Regression | balanced": {
+      "C": "3"
+    },
+    "Linear SVM | none": {
+      "C": "1"
+    },
+    "Linear SVM | balanced": {
+      "C": "0.1"
+    },
+    "LightGBM | none": {
+      "num_leaves": "31"
+    },
+    "LightGBM | balanced": {
+      "num_leaves": "15"
+    }
+  },
+  "ablation": [
+    {
+      "Features": "structured",
+      "#feat.": 35,
+      "Accuracy": 0.28142,
+      "Macro-F1": 0.20324,
+      "Weighted-F1": 0.3219,
+      "MAE": 1.46894
+    },
+    {
+      "Features": "text",
+      "#feat.": 20000,
+      "Accuracy": 0.63968,
+      "Macro-F1": 0.4875,
+      "Weighted-F1": 0.64663,
+      "MAE": 0.44215
+    },
+    {
+      "Features": "combined",
+      "#feat.": 20035,
+      "Accuracy": 0.64263,
+      "Macro-F1": 0.49378,
+      "Weighted-F1": 0.64912,
+      "MAE": 0.43332
+    }
+  ],
+  "three_class": [
+    {
+      "index": "5-class model",
+      "Accuracy": 0.64263,
+      "Macro-F1": 0.49378,
+      "Weighted-F1": 0.64912,
+      "R neg.": NaN,
+      "R neu.": NaN,
+      "R pos.": NaN
+    },
+    {
+      "index": "5-class collapsed to 3",
+      "Accuracy": 0.8219,
+      "Macro-F1": 0.63256,
+      "Weighted-F1": 0.82642,
+      "R neg.": 0.56338,
+      "R neu.": 0.4434,
+      "R pos.": 0.91826
+    },
+    {
+      "index": "3-class model",
+      "Accuracy": 0.82043,
+      "Macro-F1": 0.657,
+      "Weighted-F1": 0.83273,
+      "R neg.": 0.60563,
+      "R neu.": 0.5566,
+      "R pos.": 0.89228
+    }
+  ],
+  "three_class_params": {
+    "C": "1"
+  },
+  "majority_baseline": {
+    "accuracy": 0.5537238740064763,
+    "macro_f1": 0.14255399772641153
+  },
+  "adjacent_error_share": 0.8228995057660626,
+  "pair_confusions": {
+    "1-2": 66,
+    "1-3": 64,
+    "1-4": 7,
+    "1-5": 10,
+    "2-3": 179,
+    "2-4": 57,
+    "2-5": 16,
+    "3-4": 211,
+    "3-5": 61,
+    "4-5": 543
+  },
+  "n_raw": 23486,
+  "n_clean": 22641,
+  "n_dup_text": 7,
+  "top_words": {
+    "1": [
+      "terrible",
+      "poor",
+      "cheap",
+      "disappointed",
+      "even",
+      "awful",
+      "not as",
+      "unwearable",
+      "tent",
+      "unflattering"
+    ],
+    "2": [
+      "huge",
+      "disappointed",
+      "very disappointed",
+      "to love",
+      "not great",
+      "disappointing",
+      "when put",
+      "unflattering",
+      "cute in",
+      "wanted"
+    ],
+    "3": [
+      "however",
+      "to love",
+      "however the",
+      "just ok",
+      "pretty but",
+      "but",
+      "is cute",
+      "not for",
+      "returning it",
+      "okay"
+    ],
+    "4": [
+      "great",
+      "little",
+      "bit",
+      "nice",
+      "comfy",
+      "cute",
+      "my only",
+      "lovely",
+      "casual",
+      "think"
+    ],
+    "5": [
+      "love",
+      "perfect",
+      "great",
+      "not too",
+      "comfortable",
+      "perfectly",
+      "love this",
+      "amazing",
+      "flattering",
+      "beautiful"
+    ]
+  },
+  "misclassified_rows": [
+    16563,
+    15594,
+    6823
+  ],
+  "runtime_min": 18.484925111134846
+}

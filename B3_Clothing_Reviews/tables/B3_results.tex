@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Accuracy & Macro-F1 & Weighted-F1 & MAE & R1 & R2 & R3 & R4 & R5 \\
+\midrule
+LogReg (no cw) & 0.646 & 0.446 & 0.630 & 0.438 & 0.236 & 0.228 & 0.384 & 0.396 & 0.881 \\
+LogReg (cw) & 0.643 & \textbf{0.494} & \textbf{0.649} & 0.433 & 0.439 & \textbf{0.345} & \textbf{0.443} & \textbf{0.475} & 0.803 \\
+LinSVM (no cw) & 0.646 & 0.434 & 0.625 & 0.452 & 0.220 & 0.211 & 0.370 & 0.374 & 0.896 \\
+LinSVM (cw) & 0.657 & 0.485 & 0.647 & \textbf{0.429} & \textbf{0.472} & 0.336 & 0.434 & 0.346 & 0.880 \\
+LightGBM (no cw) & \textbf{0.661} & 0.460 & 0.638 & 0.430 & 0.228 & 0.246 & 0.425 & 0.364 & \textbf{0.910} \\
+LightGBM (cw) & 0.616 & 0.468 & 0.627 & 0.475 & 0.407 & 0.332 & 0.410 & 0.472 & 0.768 \\
+\bottomrule
+\end{tabular}
