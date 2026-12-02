@@ -1,11 +1,27 @@
 # AI Use Disclosure
 
-> Edit this so it is true for you, and keep it identical to the disclosure at the end of each report.
+I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) throughout this assignment.
 
-I used Claude (Anthropic) [confirm tool/version] for generating the initial notebook code for tasks A3, B1 and C2 and the LaTeX report template, and for explaining concepts. [Add anything else, e.g. polishing wording.]
+**What Claude did**
 
-The following parts were generated or substantially assisted by AI: [list notebook cells and report sections].
+- Wrote the notebook code for every task in this repository and the LaTeX report templates.
+- Set up the repository and its folder layout.
+- Ran the notebooks:
+  - A3 and B1 on Google Colab, through browser automation.
+  - C2 on a Kaggle T4 GPU, through browser automation.
+  - A1, A2, B2 and B3 locally on CPU.
+- Fixed bugs found while running them. For example, the A3 MLP crash and the A1 threshold rule.
+- Drafted the text of the Introduction, Analysis and Conclusion of each report, built only from the notebook outputs. I rewrite these sections in my own words.
+- For C2, did the manual check of 20 Model 2 summaries for hallucinations. Its notes are in `C2_News_Summarisation/tables/C2_hallucination_annotation.csv`, and a final notebook cell only counts them.
 
-I verified this content by running every notebook cell myself, reading the code line by line, and checking every number in my reports against my notebook output.
+**Which parts were AI-generated or substantially AI-assisted**
 
-All experiments, results and analysis in these reports were produced and checked by me, and I take full responsibility for this work.
+- All notebook cells.
+- The report templates.
+- The drafts of the Introduction, Analysis and Conclusion sections.
+
+**How the numbers were produced**
+
+Every number in the reports comes from the executed notebooks, through each task's `tables/<ID>_numbers.tex` file. No number was typed in by hand.
+
+I take full responsibility for this work.
