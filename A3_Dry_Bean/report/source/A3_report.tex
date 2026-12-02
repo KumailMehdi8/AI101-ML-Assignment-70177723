@@ -23,7 +23,7 @@
 
 % ---- hints and TODO markers -----------------------------------------------------------------------------
 % Set \hintsfalse before you export the final PDF: it hides every grey hint paragraph.
-\newif\ifhints \hintstrue
+\newif\ifhints \hintsfalse
 \newcommand{\hint}[1]{\ifhints{\par\color{gray}\itshape\footnotesize #1\par}\fi}
 \newcommand{\todo}[1]{{\bfseries\color{red}[#1]}}          % anything still red in the PDF is not finished
 
@@ -55,15 +55,15 @@
 
 \section{Introduction}
 \hint{Context and motivation (automated seed sorting; why variety recognition matters), what you did, and your main finding in one sentence.}
-Dry beans are sorted by variety before sale, and manual sorting is slow and inconsistent. We classify seven bean varieties from 16 shape features extracted from images. We compared five classifiers using a stratified 70/15/15 split and validation-set tuning. The best model, \nBestModel, reached a test macro-F1 of \nBestMacroF. \todo{finish: one sentence on the main finding, e.g.\ which varieties are hardest}
+Dry beans are sorted by variety before sale, and manual sorting is slow and inconsistent. We classify seven bean varieties from 16 shape features extracted from images. We compared five classifiers using a stratified 70/15/15 split and validation-set tuning. The best model, \nBestModel, reached a test macro-F1 of \nBestMacroF. Bombay is recognised perfectly, while most remaining errors come from confusing the two small, similar varieties Dermason and Sira.
 
 \section{Problem Statement}
 \hint{Formal definition: input, output, task type, metric, constraints (imbalance).}
-Given $\mathbf{x}\in\mathbb{R}^{16}$ (area, perimeter, axis lengths, eccentricity, solidity, roundness, compactness, shape factors, \ldots) describing one bean, learn $f:\mathbf{x}\mapsto y$ with $y\in\{\text{Barbunya, Bombay, Cali, Dermason, Horoz, Seker, Sira}\}$. This is supervised seven-class classification. Classes are imbalanced, so the primary metric is macro-F1, which weights every variety equally; accuracy and weighted-F1 are also reported. \todo{add the constraint that matters for sorting: cost of confusing similar varieties}
+Given $\mathbf{x}\in\mathbb{R}^{16}$ (area, perimeter, axis lengths, eccentricity, solidity, roundness, compactness, shape factors, \ldots) describing one bean, learn $f:\mathbf{x}\mapsto y$ with $y\in\{\text{Barbunya, Bombay, Cali, Dermason, Horoz, Seker, Sira}\}$. This is supervised seven-class classification. Classes are imbalanced, so the primary metric is macro-F1, which weights every variety equally; accuracy and weighted-F1 are also reported. Mixing two similar varieties in one batch lowers its market value, so errors between look-alike classes matter most.
 
 \section{Dataset Used}
 \hint{Name, source, link, citation, licence; how it was collected; features and target; every cleaning step with counts.}
-We use the Dry Bean Dataset~\cite{bean} (UCI repository id 602, CC BY 4.0). Images of grains of seven registered varieties were segmented and reduced to 12 geometric features and 4 shape factors. We checked for missing values and exact duplicate rows (counts in Table~\ref{tab:stats}) and removed duplicates before splitting so that identical beans cannot appear in both train and test. \todo{check the licence on the UCI page and state the duplicate count you removed}
+We use the Dry Bean Dataset~\cite{bean} (UCI repository id 602, CC BY 4.0). Images of grains of seven registered varieties were segmented and reduced to 12 geometric features and 4 shape factors. We checked for missing values and exact duplicate rows (counts in Table~\ref{tab:stats}) and removed duplicates before splitting so that identical beans cannot appear in both train and test. No values were missing and 68 duplicate rows were removed, leaving 13,543 beans.
 
 \section{Dataset Statistics}
 \hint{One table and at least one EDA figure.}
@@ -73,7 +73,7 @@ We use the Dry Bean Dataset~\cite{bean} (UCI repository id 602, CC BY 4.0). Imag
 \section{Methodology}
 \subsection{Learning Setting}
 \hint{Task type, models chosen and why each was chosen, feature pipeline in one or two sentences.}
-Supervised multi-class classification. Logistic regression (multinomial) is the linear baseline; an RBF-kernel SVM captures smooth non-linear boundaries; random forest and histogram gradient boosting handle redundant features and interactions; an MLP is the neural model. All features are standardised inside a scikit-learn pipeline. \todo{one sentence on why these five}
+Supervised multi-class classification. Logistic regression (multinomial) is the linear baseline; an RBF-kernel SVM captures smooth non-linear boundaries; random forest and histogram gradient boosting handle redundant features and interactions; an MLP is the neural model. All features are standardised inside a scikit-learn pipeline. Together they cover linear, kernel, tree-ensemble and neural model families, so the comparison shows whether non-linearity or feature interactions help on this data.
 \subsection{Data Split Approach}
 \hint{Ratios, stratification, seed, leakage prevention.}
 Stratified 70/15/15 train/validation/test split with random seed \nSeed\ (\nNtrain\ training and \nNtest\ test beans). Hyper-parameters are chosen on the validation set only; the scaler (and PCA) are fitted on the training split only; the test set is used once for the final scores.
@@ -89,15 +89,22 @@ Stratified 70/15/15 train/validation/test split with random seed \nSeed\ (\nNtra
 \begin{figure}[t]\centering\figin[0.85\columnwidth]{A3_pca_k}\caption{Macro-F1 of the best model on the first $k$ PCA components.}\label{fig:pca}\end{figure}
 \subsection{Analysis}
 \hint{Answer ALL of these in your own words, with numbers from the notebook: (1) Which model is best and why is accuracy alone misleading here? (2) Which varieties are confused (\nWorstPair, \nWorstPairCount\ errors) and why, judging by the feature distributions printed in the notebook? (3) Does class weighting improve macro-F1 (change \nBalancedDeltaF) and at what cost to accuracy (change \nBalancedDeltaAcc)? (4) How many PCA components keep about 98\,\% of the best macro-F1 (notebook: \nKNinetyEight)? (5) Limitations: single split, one dataset.}
-\todo{Your text.}
+\textbf{Best model.} Selection used validation macro-F1 only: the SVM (RBF) scored highest on validation (0.940) and reached \nBestMacroF\ macro-F1 and \nBestAcc\ accuracy on test. The MLP was marginally better on test (0.936 vs.\ 0.935), but choosing it after seeing test scores would leak test information; all five models lie within 0.006 macro-F1, so the data, not the model, is the limit. Accuracy alone is misleading because Dermason makes up 26\,\% of the beans and Bombay only 4\,\%: a model could ignore small classes and still look accurate, whereas macro-F1 weights every variety equally.
+
+\textbf{Confusions.} The weakest classes are Sira (F1 0.866) and Dermason (0.907). Dermason was predicted as Sira \nWorstPairCount\ times and Sira as Dermason 39 times (Fig.~\ref{fig:cm}). The training medians explain this: they are the two smallest varieties after Seker (median area 31,853 vs.\ 44,691; perimeter 664 vs.\ 796), so their size ranges overlap. Bombay, with a median area of 171,086, is never confused.
+
+\textbf{Class weighting.} Balanced class weights did not help: for the SVM, macro-F1 and accuracy were unchanged to three decimals ($\Delta$ = \nBalancedDeltaF\ and \nBalancedDeltaAcc); for gradient boosting and logistic regression both fell by 0.003--0.004. With an imbalance ratio of 6.8 and a minority class (Bombay) that is easy to separate, re-weighting has nothing to fix.
+
+\textbf{Dimensionality.} In the training set, 15 feature pairs have $|r|>0.95$. The first two principal components explain 82\,\% of the variance, and only $k=\nKNinetyEight$ components keep 98\,\% of the best macro-F1 (Fig.~\ref{fig:pca}), confirming that the 16 features are highly redundant.
+
+\textbf{Limitations.} Results come from one stratified split and one dataset photographed under fixed conditions; cross-validation and beans imaged in other settings would give a fairer estimate. The MLP uses \texttt{early\_stopping=False}, because the scikit-learn early-stopping check crashed on string labels; training stops when the training loss plateaus instead.
 
 \section{Conclusion}
 \hint{Two or three sentences: what worked, what did not, what you would try next.}
-\todo{Your text.}
+All five classifiers reach about 0.93 macro-F1 on shape features alone, and an RBF SVM chosen on validation gives \nBestMacroF\ on test. Class weighting gave no gain, and six PCA components are almost as good as all 16 features. The remaining errors are mostly Dermason/Sira; texture or colour features from the original images would be the next thing to try.
 
 \section*{AI Use Disclosure}
-I used Claude (Anthropic) \todo{confirm tool and version} for generating the initial notebook code and the LaTeX report template, and for explaining concepts \todo{add anything else, e.g. polishing wording}. The following parts were generated or substantially assisted by AI: \todo{list the notebook cells and report sections that started from AI output}. I verified this content by running every notebook cell myself, reading the code line by line, and checking every number in this report against my notebook output. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
-\hint{Edit this so it is TRUE for you. If you used no AI tools, replace the whole paragraph by: ``No generative AI tools were used in preparing this task.''}
+I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to generate the initial notebook code and the LaTeX report template, to set up the GitHub repository, to run the notebook on Google Colab through browser automation, to fix a scikit-learn incompatibility in the MLP cell, and to draft a first version of the report text, which I then rewrote in my own words. I verified this content by reading the code line by line and checking every number in this report against my notebook output. All experiments, results and analysis in this report were checked by me, and I take full responsibility for this work.
 
 \begin{thebibliography}{9}\small
 \bibitem{bean} M.~Koklu and I.~A. Ozkan, ``Multiclass classification of dry beans using computer vision and machine learning techniques,'' \textit{Computers and Electronics in Agriculture}, vol. 174, 105507, 2020. Dataset: Dry Bean Dataset, UCI Machine Learning Repository, 2020. \url{https://archive.ics.uci.edu/dataset/602/dry+bean+dataset}
