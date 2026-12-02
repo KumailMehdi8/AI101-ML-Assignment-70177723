@@ -14,6 +14,7 @@
 \setlength{\parindent}{1em}\setlength{\parskip}{0pt}
 \setlength{\textfloatsep}{6pt plus 2pt minus 2pt}\setlength{\floatsep}{5pt plus 2pt minus 2pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
 \pagestyle{plain}
+\setcounter{topnumber}{4}\setcounter{totalnumber}{6}\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.07}
 
 % ---- 1. FILL IN YOUR DETAILS (only here) ---------------------------------------------------------------
 \newcommand{\studentname}{Kumail Mehdi}
@@ -39,7 +40,7 @@
 \nm{nOofRecall}\nm{nOofPrec}\nm{nOofPrecDef}\nm{nOofRecallDef}
 \nm{nNCorrPairs}\nm{nNCorrGroups}\nm{nCorrCut}\nm{nRadPer}\nm{nRadArea}\nm{nNKeep}\nm{nNDrop}
 \nm{nRedF}\nm{nRedRecall}\nm{nRedAUC}\nm{nFullF}
-\nm{nLRF}\nm{nLRRecall}\nm{nLRFN}\nm{nLRAUC}\nm{nLRCVF}\nm{nLRRedF}\nm{nLRRedRecall}\nm{nMinRecall}\nm{nMaxFN}
+\nm{nLRF}\nm{nLRRecall}\nm{nLRFN}\nm{nLRAUC}\nm{nLRCVF}\nm{nLRRedF}\nm{nLRRedRecall}\nm{nMinRecall}\nm{nMinAUC}\nm{nMaxFN}
 \nm{nTopLR}\nm{nTopRF}\nm{nNtrain}\nm{nNtest}\nm{nSeed}\nm{nFolds}\nm{nNConfigs}\nm{nTimeMin}
 \IfFileExists{../../tables/A1_numbers.tex}{\input{../../tables/A1_numbers.tex}}{\IfFileExists{tables/A1_numbers.tex}{\input{tables/A1_numbers.tex}}{}}
 
@@ -65,7 +66,7 @@ We use the Breast Cancer Wisconsin (Diagnostic) data set~\cite{wdbc} (UCI id 17,
 
 \section{Dataset Statistics}
 \hint{One table and at least one EDA figure.}
-\begin{table}[t]\caption{Dataset statistics.}\label{tab:stats}\centering\small\tabin{A1_stats}\end{table}
+\begin{table}[t]\caption{Dataset statistics.}\label{tab:stats}\centering\small\resizebox{\columnwidth}{!}{\tabin{A1_stats}}\end{table}
 \begin{figure}[t]\centering\figin{A1_eda}\caption{EDA: (a) class distribution, (b) correlation heat-map of the 30 features on the training set (m.\ = mean, se = standard error, w.\ = worst).}\label{fig:eda}\end{figure}
 Fig.~\ref{fig:eda}b shows blocks of strongly correlated features. On the training set \nNCorrPairs\ feature pairs have $|r|>\nCorrCut$, forming \nNCorrGroups\ groups; the largest is the size group (radius, perimeter, area and their worst values; $r$ = \nRadPer\ for mean radius vs.\ perimeter and \nRadArea\ vs.\ area). A per-class summary-statistics table of the ten mean features is in the repository (\texttt{tables/A1\_summary.tex}).
 
@@ -78,12 +79,12 @@ Supervised binary classification. Logistic regression is the linear baseline; an
 Stratified 80/20 train/test split with seed \nSeed\ (\nNtrain\ training, \nNtest\ test samples). Hyper-parameters were tuned by grid search with \nFolds-fold stratified cross-validation on the training set only (\nNConfigs\ configurations in total), selecting by mean CV F1. Because the scaler sits inside the pipeline, it is re-fitted on each training fold. The best model overall is the one with the highest CV F1; the decision threshold is chosen on out-of-fold training predictions. The test set is used once at the end.
 \subsection{Parameter Settings}
 \hint{One row per model: search space and chosen values.}
-\begin{table}[t]\caption{Hyper-parameter search spaces and selected values (cw = class weight, bal = balanced, -- = none).}\label{tab:params}\centering\scriptsize\tabin{A1_params}\end{table}
+\begin{table}[t]\caption{Hyper-parameter search spaces and selected values (cw = class weight, bal = balanced, -- = none).}\label{tab:params}\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\tabin{A1_params}\end{table}
 
 \section{Results and Analysis}
 \subsection{Results}
 \hint{Every number must come from your notebook. Report all models on the same test set.}
-\begin{table*}[t]\caption{Test-set results at threshold 0.5 (malignant = positive) and CV F1 (mean $\pm$ std over \nFolds\ folds, training set). Best value in bold.}\label{tab:res}\centering\small\tabin{A1_results}\end{table*}
+\begin{table}[t]\caption{Test-set results at threshold 0.5 (malignant = positive) and CV F1 (mean $\pm$ std over \nFolds\ folds, training set). Best value in bold.}\label{tab:res}\centering\scriptsize\setlength{\tabcolsep}{3pt}\resizebox{\columnwidth}{!}{\tabin{A1_results}}\end{table}
 \begin{figure}[t]\centering\figin{A1_roc_cm}\caption{(a) Test ROC curves of all models, (b) test confusion matrix of \nBestModel.}\label{fig:roc}\end{figure}
 \begin{table}[t]\caption{Threshold study for \nBestModel: thresholds chosen on training out-of-fold probabilities, scored on the test set.}\label{tab:thr}\centering\scriptsize\resizebox{\columnwidth}{!}{\tabin{A1_threshold}}\end{table}
 \begin{table}[t]\caption{Ablation: all 30 features vs.\ \nNKeep\ features after dropping \nNDrop\ highly correlated ones (each re-tuned).}\label{tab:abl}\centering\scriptsize\resizebox{\columnwidth}{!}{\tabin{A1_ablation}}\end{table}
@@ -92,7 +93,7 @@ Table~\ref{tab:res} compares all models; Fig.~\ref{fig:roc} shows ROC curves and
 \hint{Answer ALL task questions in your own words.}
 \textbf{Best model and accuracy.} \nBestModel\ had the highest CV F1 (\nBestCVF\,$\pm$\,\nBestCVFstd) and was selected; on test it scored F1 \nBestF\ with \nBestFN\ missed cancers and \nBestFP\ false alarms. Logistic regression did slightly better on test (F1 \nLRF, \nLRFN\ missed), but choosing it after seeing the test set would leak test information; all CV scores overlap within one standard deviation, so the models are practically tied. Accuracy alone is misleading: predicting ``benign'' for everyone already gives \nMajAcc\ accuracy with zero recall, and an accuracy point hides whether the errors are missed cancers or false alarms. Every model had perfect test precision, so all differences come from false negatives (up to \nMaxFN).
 
-\textbf{Threshold.} At the default 0.5 the selected model already has out-of-fold recall \nOofRecallDef\ on the training set, so the 0.95 target needs no change ($t=\nThr$, test recall \nThrRecall, precision cost \nPrecCost). Asking for out-of-fold recall 1.00 lowers the threshold to \nThrHi: test recall becomes \nThrHiRecall\ and precision \nThrHiPrec\ (\nThrHiFN\ FN, \nThrHiFP\ FP). Lowering the threshold converts false negatives into true positives but lets more benign masses cross it, so false positives rise and precision falls; in screening this is the preferred trade.
+\textbf{Threshold.} At the default 0.5 the selected model already has out-of-fold recall \nOofRecallDef\ on the training set, so the 0.95 target needs no change ($t=\nThr$, test recall \nThrRecall, precision cost \nPrecCost). A target of 0.98 lowers the threshold to \nThrMid\ (test recall \nThrMidRecall, precision \nThrMidPrec); asking for out-of-fold recall 1.00 lowers the threshold to \nThrHi: test recall becomes \nThrHiRecall\ and precision \nThrHiPrec\ (\nThrHiFN\ FN, \nThrHiFP\ FP). Lowering the threshold converts false negatives into true positives but lets more benign masses cross it, so false positives rise and precision falls; in screening this is the preferred trade.
 
 \textbf{Features.} The largest standardised logistic-regression coefficients belong to \nTopLR; the random forest ranks \nTopRF\ highest. Both point to the size and shape (``worst'') of the nuclei. Dropping \nNDrop\ highly correlated features left \nBestModel\ unchanged on test (F1 \nRedF\ vs.\ \nFullF), while logistic regression fell from F1 \nLRF\ to \nLRRedF; the removed features are mostly redundant copies of the size group.
 
