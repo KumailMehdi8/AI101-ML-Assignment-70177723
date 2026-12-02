@@ -17,3 +17,6 @@ __pycache__/
 *.out
 *.bbl
 *.blg
+
+*_outputs.zip
+_out_*/
