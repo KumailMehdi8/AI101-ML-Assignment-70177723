@@ -1,0 +1,137 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+% ---- Same layout as the supplied template: A4, two columns, 10 pt, Times -------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.5cm,bottom=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor,microtype,amsmath,amssymb,url}
+\usepackage[font=small,labelsep=colon,skip=3pt]{caption}
+\usepackage[colorlinks=true,urlcolor=black,linkcolor=black,citecolor=black]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\parindent}{1em}\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}\setlength{\floatsep}{5pt plus 2pt minus 2pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\pagestyle{plain}
+
+% ---- 1. FILL IN YOUR DETAILS (only here) ---------------------------------------------------------------
+\newcommand{\studentname}{Kumail Mehdi}
+\newcommand{\rollno}{70177723}
+\newcommand{\sectionname}{B}
+\newcommand{\ghuser}{KumailMehdi8}
+
+% ---- hints and TODO markers -----------------------------------------------------------------------------
+% Set \hintsfalse before you export the final PDF: it hides every grey hint paragraph.
+\newif\ifhints \hintsfalse
+\newcommand{\hint}[1]{\ifhints{\par\color{gray}\itshape\footnotesize #1\par}\fi}
+\newcommand{\todo}[1]{{\bfseries\color{red}[#1]}}          % anything still red in the PDF is not finished
+
+% ---- picks up tables / figures / numbers produced by the notebook ---------------------------------------
+\newcommand{\tabin}[1]{\IfFileExists{../../tables/#1.tex}{\input{../../tables/#1.tex}}{\IfFileExists{tables/#1.tex}{\input{tables/#1.tex}}{\fbox{\footnotesize run the notebook to create tables/#1.tex}}}}
+\newcommand{\figin}[2][\columnwidth]{\IfFileExists{../../figures/#2.pdf}{\includegraphics[width=#1]{../../figures/#2.pdf}}{\IfFileExists{figures/#2.pdf}{\includegraphics[width=#1]{figures/#2.pdf}}{\fbox{\parbox{0.9\columnwidth}{\centering\footnotesize\vspace{1.2cm}run the notebook to create figures/#2.pdf\vspace{1.2cm}}}}}}
+\newcommand{\nBestModel}{\todo{nBestModel}}
+\newcommand{\nBestMAE}{\todo{nBestMAE}}
+\newcommand{\nBestRMSE}{\todo{nBestRMSE}}
+\newcommand{\nBestRtwo}{\todo{nBestRtwo}}
+\newcommand{\nBaseMAE}{\todo{nBaseMAE}}
+\newcommand{\nBaseRMSE}{\todo{nBaseRMSE}}
+\newcommand{\nRidgeMAE}{\todo{nRidgeMAE}}
+\newcommand{\nRidgeRtwo}{\todo{nRidgeRtwo}}
+\newcommand{\nMetaMAE}{\todo{nMetaMAE}}
+\newcommand{\nTextMAE}{\todo{nTextMAE}}
+\newcommand{\nCombMAE}{\todo{nCombMAE}}
+\newcommand{\nMetaRtwo}{\todo{nMetaRtwo}}
+\newcommand{\nTextRtwo}{\todo{nTextRtwo}}
+\newcommand{\nCombRtwo}{\todo{nCombRtwo}}
+\newcommand{\nRaw}{\todo{nRaw}}
+\newcommand{\nDup}{\todo{nDup}}
+\newcommand{\nN}{\todo{nN}}
+\newcommand{\nPriceMiss}{\todo{nPriceMiss}}
+\newcommand{\nMeanPts}{\todo{nMeanPts}}
+\newcommand{\nSdPts}{\todo{nSdPts}}
+\newcommand{\nCorrLogPrice}{\todo{nCorrLogPrice}}
+\newcommand{\nCorrWords}{\todo{nCorrWords}}
+\newcommand{\nUpWords}{\todo{nUpWords}}
+\newcommand{\nDownWords}{\todo{nDownWords}}
+\newcommand{\nBandLow}{\todo{nBandLow}}
+\newcommand{\nBandMid}{\todo{nBandMid}}
+\newcommand{\nBandHigh}{\todo{nBandHigh}}
+\newcommand{\nBandTop}{\todo{nBandTop}}
+\newcommand{\nBiasLow}{\todo{nBiasLow}}
+\newcommand{\nBiasTop}{\todo{nBiasTop}}
+\newcommand{\nLeakShare}{\todo{nLeakShare}}
+\newcommand{\nRawMAE}{\todo{nRawMAE}}
+\newcommand{\nRawRtwo}{\todo{nRawRtwo}}
+\newcommand{\nCopyMAE}{\todo{nCopyMAE}}
+\newcommand{\nNewMAE}{\todo{nNewMAE}}
+\newcommand{\nSeed}{\todo{nSeed}}
+\newcommand{\nTimeMin}{\todo{nTimeMin}}
+\IfFileExists{../../tables/B2_numbers.tex}{\input{../../tables/B2_numbers.tex}}{\IfFileExists{tables/B2_numbers.tex}{\input{tables/B2_numbers.tex}}{}}
+
+\begin{document}
+\twocolumn[{\begin{center}
+{\scshape\footnotesize The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[3pt]
+{\Large\bfseries Task B2: Predicting Wine Critic Scores from Tasting Notes and Metadata}\\[3pt]
+{\normalsize \studentname \quad$|$\quad Roll No. \rollno \quad$|$\quad Section \sectionname}\\[2pt]
+{\footnotesize Repository: \texttt{https://github.com/\ghuser/AI101-ML-Assignment-\rollno} \quad$|$\quad Instructor: Dr. Muhammad Awais, AI Architect}
+\end{center}\vspace{2pt}}]
+
+\section{Introduction}
+\hint{Why predicting critic scores matters, what you did, main finding in one sentence. DRAFT: rewrite in your own words after the notebook has run.}
+Wine critics summarise a wine in a short tasting note and a score between 80 and 100 points. If the score can be predicted from the note and from basic facts such as price, origin and grape variety, the note's wording carries measurable information about quality. We predict WineEnthusiast scores for \nN\ de-duplicated reviews with a mean baseline, ridge regression, a linear support vector regressor and LightGBM on TF-IDF and metadata features. The best model, \nBestModel, reaches MAE = \nBestMAE\ points and $R^2$ = \nBestRtwo\ on the test set, against MAE = \nBaseMAE\ for always predicting the mean.
+
+\section{Problem Statement}
+\hint{Input X, output y, task type, metric, constraints.}
+Given a review $x$ (tasting note, price in USD, country, province, grape variety, winery and taster), predict the awarded score $y\in\{80,\dots,100\}$. This is supervised regression. Success is measured on a held-out test set by the mean absolute error (MAE, in points), the root mean squared error (RMSE, which punishes large misses) and the coefficient of determination $R^2$.
+
+\section{Dataset Used}
+\hint{Name, source, link, citation, licence; features; every cleaning step with counts.}
+We use the Wine Reviews dataset~\cite{wine}, scraped from WineEnthusiast and published on Kaggle (file \texttt{winemag-data-130k-v2.csv}, licence CC BY-NC-SA 4.0). Of the \nRaw\ rows, \nDup\ are exact duplicates of another row and were removed before any split, leaving \nN\ reviews. Features: the tasting note (\texttt{description}); price, transformed to $\log(\text{price})$ with median imputation and a missing indicator (\nPriceMiss\ of prices are missing); and the categorical fields country, province, variety, winery and taster name, missing values mapped to an explicit ``missing'' category. We also use the note's log word count.
+
+\section{Dataset Statistics}
+\begin{table}[t]\caption{Dataset statistics (after de-duplication).}\label{tab:stats}\centering\small\resizebox{\columnwidth}{!}{\tabin{B2_stats}}\end{table}
+\begin{figure}[t]\centering\figin{B2_eda}\caption{EDA: (a) distribution of points, (b) $\log(\text{price})$, (c) points vs.\ $\log(\text{price})$, (d) mean ($\pm$ sd) note length per score.}\label{fig:eda}\end{figure}
+Scores have mean \nMeanPts\ and standard deviation \nSdPts\ points (Table~\ref{tab:stats}). Raw prices are strongly right-skewed, while $\log(\text{price})$ is roughly bell-shaped and correlates with points at $r=\nCorrLogPrice$; longer notes go with higher scores ($r=\nCorrWords$, Fig.~\ref{fig:eda}). Top-10 countries and varieties: \texttt{figures/B2\_top10.pdf}.
+
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised regression with four models: a mean-prediction baseline; ridge regression, a strong, interpretable linear model for sparse TF-IDF; a linear SVR with absolute loss ($\epsilon=0$), which targets MAE; and LightGBM~\cite{lgbm}, boosted trees that capture non-linear effects and interactions. Metadata features are the standardised $\log(\text{price})$ with its missing flag and one-hot encodings of the top-$N$ categories of each categorical field (country 20, province 40, variety 40, winery 100, taster 20; rarer values grouped as ``Other''). Text features are TF-IDF on word uni- and bi-grams (20,000 terms, English stop words removed, sublinear term frequency) plus the standardised log word count. A column transformer applies everything inside one pipeline~\cite{sklearn}.
+\subsection{Data Split Approach}
+After de-duplication, the data are split randomly 80/10/10 into training, validation and test sets (seed \nSeed). The imputer, scalers, encoders and the TF-IDF vocabulary are fitted on the training split only. Hyperparameters, and the number of LightGBM trees (early stopping, patience 30), are chosen by validation RMSE; the best model is also chosen by validation RMSE. The test set is used once for the final numbers.
+\subsection{Parameter Settings}
+\begin{table}[t]\caption{Hyperparameter settings (lr = learning rate, leaves = LightGBM leaves per tree; trees chosen by early stopping).}\label{tab:params}\centering\scriptsize\tabin{B2_params}\end{table}
+Fixed settings: LinearSVR target standardised on the training mean and sd, max.\ 10,000 iterations; LightGBM column sample 0.3, row sample 0.8, at most 600 trees, early-stopping patience 30, one CPU thread. To keep LightGBM tractable on a 4-core laptop it receives a 1,000-term TF-IDF vocabulary (fitted on training data, otherwise identical features); the linear models use 20,000 terms.
+
+\section{Results and Analysis}
+\subsection{Results}
+\begin{table}[t]\caption{Test-set results on combined features (Val RMSE: validation set, used for selection). Best value in bold.}\label{tab:res}\centering\small\tabin{B2_results}\end{table}
+\begin{table}[t]\caption{Ablation on the test set: metadata-only vs.\ text-only vs.\ combined features (each re-tuned on validation).}\label{tab:abl}\centering\small\resizebox{\columnwidth}{!}{\tabin{B2_ablation}}\end{table}
+\begin{figure}[t]\centering\figin{B2_residuals}\caption{(a) Test residuals of the best model vs.\ true points (red: mean residual per score), (b) MAE per points band.}\label{fig:res}\end{figure}
+\subsection{Analysis}
+\hint{Answer ALL: (1) How much does the tasting note add beyond price and origin (metadata MAE \nMetaMAE, text \nTextMAE, combined \nCombMAE)? (2) Which words push the score up (\nUpWords) or down (\nDownWords)? (3) Why are the extremes predicted worst (band MAE \nBandLow / \nBandTop, mean residual \nBiasLow / \nBiasTop)? Regression to the mean. (4) What without de-duplication (\nLeakShare\ of raw test rows have a copy in train; Ridge MAE \nRawMAE\ raw vs.\ \nRidgeMAE\ de-duplicated)? (5) Error examples (tables/B2\_largest\_errors.csv). (6) Limitations. DRAFT TEXT BELOW: rewrite in your own words and check every direction against the notebook.}
+\textbf{Text vs.\ metadata.} For \nBestModel, metadata alone gives MAE \nMetaMAE\ ($R^2$ \nMetaRtwo), the tasting note alone MAE \nTextMAE\ ($R^2$ \nTextRtwo), and both together MAE \nCombMAE\ ($R^2$ \nCombRtwo) (Table~\ref{tab:abl}). Adding the tasting note to price and origin therefore lowers MAE from \nMetaMAE\ to \nCombMAE\ and raises $R^2$ from \nMetaRtwo\ to \nCombRtwo; the note on its own is already far better than the metadata, and metadata still help on top of it. The same order holds for all three models.
+
+\textbf{Words.} The ridge coefficients with the largest positive weight are \nUpWords; the most negative are \nDownWords\ (full list in \texttt{tables/B2\_ridge\_words.csv}). Praise words and signs of structure and ageing potential (``complex'', ``long'', ``rich'', ``opulent'') raise the score; words naming faults or thinness (``bitter'', ``flat'', ``simple'', ``oxidized'') lower it. Tokens such as ``92''--``94'' and ``barrel sample'' also rank high: some barrel-sample notes print the expected score range (e.g.\ ``90--92''), a small target leak inside the text.
+
+\textbf{Extremes and regression to the mean.} MAE is \nBandLow\ in the 80--84 band and \nBandTop\ in the 95--100 band, compared with \nBandMid\ and \nBandHigh\ in the two middle bands (Fig.~\ref{fig:res}b; table \texttt{B2\_bands} in the repository); the mean residual is \nBiasLow\ for the lowest and \nBiasTop\ for the highest band. A model trained with a squared loss predicts the expected score given the features; as the features never explain all of the variation, this expectation lies closer to the mean than a true extreme score, and few training reviews sit at the extremes. Low scores are thus over-predicted and top scores under-predicted (regression to the mean).
+
+\textbf{De-duplication.} Without de-duplication, \nLeakShare\ of the test reviews have an identical copy in the training split. Ridge trained and tested on the raw file reaches MAE \nRawMAE\ ($R^2$ \nRawRtwo), with MAE \nCopyMAE\ on the copied test rows versus \nNewMAE\ on the others; the de-duplicated setting gives \nRidgeMAE. Without de-duplication the test score would look slightly better, because part of the test set was already seen in training. The gap is small for a regularised linear model, which memorises little; a more flexible model would profit more from the copies (the two test sets differ, so the comparison is approximate).
+
+\textbf{Errors.} The largest over-predictions are expensive Ports, e.g.\ a 1963 Colheita at 790 USD scored 87 but predicted 93.6: high price and words like ``elegant'' outweigh ``not exciting''. The largest under-predictions are top dessert wines and Ports, e.g.\ a 100-point Vin Santo predicted 93.7, and wines with missing price.
+
+\textbf{Limitations.} Scores come from one magazine and a few tasters, whose personal scale is itself a feature; 33 repeated descriptions remain after exact de-duplication; LightGBM used a reduced vocabulary and its best leaf count lies at the edge of the grid, so it may be under-tuned.
+
+\section{Conclusion}
+\hint{Two or three sentences, DRAFT: rewrite after the run.}
+\nBestModel\ on TF-IDF and metadata predicts WineEnthusiast scores with MAE \nBestMAE\ points and $R^2$ \nBestRtwo, compared with MAE \nBaseMAE\ for the mean baseline. The tasting note carries most of the signal and price and origin add a further gain, while LightGBM with a reduced vocabulary did not beat the linear models. Next we would try sentence embeddings of the notes, remove printed score ranges from barrel-sample notes, and correct the shrinkage at the extremes.
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to generate the notebook code and the LaTeX report template, to run the notebook, and to draft a first version of the report text, which I then rewrote in my own words. I verified this content by reading the code line by line and checking every number in this report against my notebook output. All experiments, results and analysis in this report were checked by me, and I take full responsibility for this work.
+
+\begin{thebibliography}{9}\small
+\bibitem{wine} Zack Thoutt (zynicide), ``Wine Reviews,'' Kaggle, 2017. \url{https://www.kaggle.com/datasets/zynicide/wine-reviews}
+\bibitem{lgbm} G.~Ke \textit{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \textit{NeurIPS}, 2017.
+\bibitem{sklearn} F. Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
