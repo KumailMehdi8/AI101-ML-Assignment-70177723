@@ -1,0 +1,19 @@
+# datasets and large files must not be committed (data/README.md is kept)
+**/data/*
+!**/data/README.md
+checkpoints/
+**/checkpoints/
+*.pt
+*.h5
+*.pkl
+*.model
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg

@@ -1,0 +1,17 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn>=1.3
+lightgbm
+ucimlrepo
+openpyxl
+torch
+transformers
+datasets
+sentencepiece
+rouge-score
+accelerate
+kaggle
+jupyter
+nbformat
