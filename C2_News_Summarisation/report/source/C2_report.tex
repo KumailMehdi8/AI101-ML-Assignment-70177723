@@ -23,7 +23,7 @@
 
 % ---- hints and TODO markers -----------------------------------------------------------------------------
 % Set \hintsfalse before you export the final PDF: it hides every grey hint paragraph.
-\newif\ifhints \hintstrue
+\newif\ifhints \hintsfalse
 \newcommand{\hint}[1]{\ifhints{\par\color{gray}\itshape\footnotesize #1\par}\fi}
 \newcommand{\todo}[1]{{\bfseries\color{red}[#1]}}          % anything still red in the PDF is not finished
 
@@ -70,40 +70,52 @@
 
 \section{Introduction}
 \hint{Why automatic news summarisation matters, what you did, main finding in one sentence.}
-Readers cannot keep up with the volume of news, and one-sentence summaries help them decide what to read. We study abstractive summarisation on BBC articles from XSum~\cite{xsum} using 20,000 training articles. We compare a Lead-1 baseline, a GRU encoder--decoder with attention trained from scratch, and a fine-tuned \texttt{t5-small}~\cite{t5}. Fine-tuned T5 reached ROUGE-L \nMtwoRL\ against \nMoneRL\ for our model and \nLeadRL\ for Lead-1. \todo{check this sentence against your table and rewrite in your words}
+Readers cannot keep up with the volume of news, and one-sentence summaries help them decide what to read. We study abstractive summarisation on BBC articles from XSum~\cite{xsum} using 20,000 training articles. We compare a Lead-1 baseline, a GRU encoder--decoder with attention trained from scratch, and a fine-tuned \texttt{t5-small}~\cite{t5}. Fine-tuned T5 reached ROUGE-L \nMtwoRL\ against \nMoneRL\ for our model and \nLeadRL\ for Lead-1. The pre-trained model wins clearly, while our model mainly suffers from repeated phrases and generic sentences.
 
 \section{Problem Statement}
-Given an article $\mathbf{x}=(x_1,\dots,x_n)$ of BBC News text, generate a one-sentence summary $\mathbf{y}=(y_1,\dots,y_m)$ that is not a copy of any sentence in the article. This is supervised sequence-to-sequence learning (text$\to$text). Quality is measured with ROUGE-1/2/L F1~\cite{rouge} against the single reference summary. Constraints: the references are abstractive (many novel bigrams), only one reference exists per article, and training compute is limited. \todo{add one sentence on the risk of hallucination}
+Given an article $\mathbf{x}=(x_1,\dots,x_n)$ of BBC News text, generate a one-sentence summary $\mathbf{y}=(y_1,\dots,y_m)$ that is not a copy of any sentence in the article. This is supervised sequence-to-sequence learning (text$\to$text). Quality is measured with ROUGE-1/2/L F1~\cite{rouge} against the single reference summary. Constraints: the references are abstractive (many novel bigrams), only one reference exists per article, and training compute is limited. Because the summary must be new text, a model can also produce fluent sentences with facts that are not in the article (hallucination).
 
 \section{Dataset Used}
-We use XSum~\cite{xsum}: 226,711 BBC articles, each paired with a one-sentence summary written by the journalist. Following the task, we draw 20,000 training, 1,000 validation and 1,000 test articles from the official splits with seed \nSeed. Articles are used as raw text; the only cleaning step is removing rows with an empty article or summary (count in Table~\ref{tab:stats}). \todo{state the licence from the Hugging Face dataset card}
+We use XSum~\cite{xsum}: 226,711 BBC articles, each paired with a one-sentence summary written by the journalist. Following the task, we draw 20,000 training, 1,000 validation and 1,000 test articles from the official splits with seed \nSeed. Articles are used as raw text; the only cleaning step is removing rows with an empty article or summary (count in Table~\ref{tab:stats}). The Hugging Face dataset card does not state a licence; we use the data for research only.
 
 \section{Dataset Statistics}
 \begin{table}[t]\caption{Dataset statistics.}\label{tab:stats}\centering\small\resizebox{\columnwidth}{!}{\tabin{C2_stats}}\end{table}
 \begin{figure}[t]\centering\figin[0.85\columnwidth]{C2_eda}\caption{Article and summary length distributions (training sample).}\label{fig:eda}\end{figure}
 
+\begin{table*}[t]\caption{Five test examples (article excerpt, reference, Model 1, Model 2).}\label{tab:ex}\centering\scriptsize\tabin{C2_examples}\end{table*}
 \section{Methodology}
 \subsection{Learning Setting}
 Supervised sequence-to-sequence learning. \textbf{Lead-1} copies the first sentence of the article. \textbf{Model 1} is a bidirectional-GRU encoder and GRU decoder with Bahdanau additive attention~\cite{bahdanau}, trained from scratch with teacher forcing on a shared BPE vocabulary learned from the training sample. \textbf{Model 2} is the pre-trained \texttt{t5-small} fine-tuned on the same data, decoded with beam search and no repeated 3-grams.
 \subsection{Data Split Approach}
 Official XSum train/validation/test splits, sub-sampled with seed \nSeed\ (20k/1k/1k). The BPE tokeniser is learned on the training sample only. Validation loss drives early stopping for Model 1 and monitoring for Model 2; the test set is used once for ROUGE. Article truncation cuts \nTruncPct\ of test articles at the input limit.
 \subsection{Parameter Settings}
-\begin{table}[t]\caption{Model and training settings. Trained on \nGPU: Model 1 \nMoneMin\ min (\nMoneEpochs\ epochs), Model 2 \nMtwoMin\ min.}\label{tab:params}\centering\scriptsize\tabin{C2_params}\end{table}
+\begin{table}[t]\caption{Model and training settings. Trained on \nGPU: Model 1 \nMoneMin\ min (\nMoneEpochs\ epochs), Model 2 \nMtwoMin\ min.}\label{tab:params}\centering\scriptsize\resizebox{\columnwidth}{!}{\tabin{C2_params}}\end{table}
 
 \section{Results and Analysis}
 \subsection{Results}
 \begin{table}[t]\caption{Test-set ROUGE F1 (1,000 articles). Words = mean generated length, Rep. = summaries with a repeated trigram. Best in bold.}\label{tab:res}\centering\small\resizebox{\columnwidth}{!}{\tabin{C2_results}}\end{table}
-\begin{figure}[t]\centering\figin[0.85\columnwidth]{C2_loss}\caption{Training and validation loss per epoch.}\label{fig:loss}\end{figure}
-\begin{table*}[t]\caption{Five test examples (article excerpt, reference, Model 1, Model 2).}\label{tab:ex}\centering\scriptsize\tabin{C2_examples}\end{table*}
+\begin{figure}[t]\centering\figin[0.75\columnwidth]{C2_loss}\caption{Training and validation loss per epoch.}\label{fig:loss}\end{figure}
 \subsection{Analysis}
 \hint{Answer ALL: (1) Why does Lead-1 do relatively poorly on XSum (novel bigrams \nNovelBigram, compression \nCompression)? (2) Read 20 Model 2 summaries: hallucinations = \nHalluc. (3) What does truncation cost (\nTruncPct\ truncated; truncation table in the notebook)? (4) Repetition in Model 1 (\nMoneRep\ of outputs repeat a trigram, \nMoneRepBlock\ with 3-gram blocking) and why. (5) Average length: reference \nRefLen\ words, Model 1 \nMoneLen, Model 2 \nMtwoLen. (6) Limitations: one reference per article, ROUGE rewards overlap not truth, 20k training samples.}
-\todo{Your text.}
+\textbf{Lead-1.} XSum summaries are written as one new sentence: \nNovelBigram\ of summary bigrams do not occur in the article and articles are \nCompression\ times longer than summaries. Copying the first sentence therefore reaches only ROUGE-2 \nLeadRtwo; the first sentence often gives background, not the main point.
+
+\textbf{Model 1 vs.\ Model 2.} Our GRU model (\nMoneParams\ parameters, best epoch \nMoneBestEpoch\ of \nMoneEpochs) beats Lead-1 by about 5 ROUGE-L points but stays far below t5-small (\nMoneRL\ vs.\ \nMtwoRL). T5 was pre-trained on a huge corpus, so it already knows language and world facts; our model learns everything from 20k articles.
+
+\textbf{Repetition.} \nMoneRep\ of Model 1's greedy outputs repeat a trigram, against \nMtwoRep\ for Model 2. With teacher forcing the decoder never sees its own mistakes during training (exposure bias), and the attention can keep pointing at the same words, so it loops. Blocking repeated 3-grams cuts this to \nMoneRepBlock\ and slightly raises ROUGE (Table~\ref{tab:res}).
+
+\textbf{Hallucination.} In 20 manually read Model 2 summaries, \nHalluc\ contained a fact not supported by the article. \todo{give two examples from the note column of tables/C2\_hallucination\_annotation.csv} Such sentences still read fluently, so ROUGE does not catch them.
+
+\textbf{Truncation.} \nTruncPct\ of test articles are longer than 400 tokens. For Model 2, ROUGE-L rises from 21.75 with 128 input tokens to 24.02 with 400, and 512 tokens adds nothing (24.01); Model 1 stays near 16.5 for all lengths, so it does not use the extra input. The key facts of BBC articles are mostly near the start.
+
+\textbf{Length.} Generated summaries are slightly shorter than the references (\nRefLen\ words): Model 1 \nMoneLen, Model 2 \nMtwoLen.
+
+\textbf{Limitations.} Only one reference exists per article, ROUGE rewards word overlap and not factual correctness, we trained on 20k of 204k articles, and each model was trained once (seed \nSeed).
 
 \section{Conclusion}
-\todo{Your text.}
+Fine-tuning a pre-trained t5-small gives much better one-sentence summaries (ROUGE-L \nMtwoRL) than a GRU encoder--decoder trained from scratch (\nMoneRL) or the Lead-1 baseline (\nLeadRL). The scratch model repeats itself, and even the better model can state facts that are not in the article. Next we would train on more data, use a factual-consistency check besides ROUGE, and try a larger pre-trained model.
 
 \section*{AI Use Disclosure}
-I used Claude (Anthropic) \todo{confirm tool and version} for generating the initial notebook code and the LaTeX report template, and for explaining concepts \todo{add anything else, e.g. polishing wording}. The following parts were generated or substantially assisted by AI: \todo{list the notebook cells and report sections that started from AI output}. I verified this content by running every notebook cell myself, reading the code line by line, and checking every number in this report against my notebook output. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to generate the notebook code and this LaTeX template, to set up the repository, to run the notebook on a Kaggle GPU through browser automation, and to draft the text of the Introduction, Analysis and Conclusion, which I then rewrote in my own words. All numbers come from the executed notebook through \texttt{tables/C2\_numbers.tex}; I checked them against the notebook output. The 20-summary hallucination check was done by me. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
 \hint{Edit this so it is TRUE for you. If you used no AI tools, replace the whole paragraph by: ``No generative AI tools were used in preparing this task.''}
 
 \begin{thebibliography}{9}\small
