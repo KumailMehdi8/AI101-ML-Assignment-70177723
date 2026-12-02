@@ -134,7 +134,7 @@
       "Model 2 R-L": 24.013179726182912
     }
   ],
-  "hallucinated_of_20": null,
+  "hallucinated_of_20": 17,
   "m1_params": 20339840,
   "runtime_min": 61.846801869074504
 }
