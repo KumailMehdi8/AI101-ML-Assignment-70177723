@@ -1,0 +1,107 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+% ---- Same layout as the supplied template: A4, two columns, 10 pt, Times -------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.5cm,bottom=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor,microtype,amsmath,amssymb,url}
+\usepackage[font=small,labelsep=colon,skip=3pt]{caption}
+\usepackage[colorlinks=true,urlcolor=black,linkcolor=black,citecolor=black]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\parindent}{1em}\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}\setlength{\floatsep}{5pt plus 2pt minus 2pt}\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\pagestyle{plain}
+
+% ---- 1. FILL IN YOUR DETAILS (only here) ---------------------------------------------------------------
+\newcommand{\studentname}{Kumail Mehdi}
+\newcommand{\rollno}{70177723}
+\newcommand{\sectionname}{B}
+\newcommand{\ghuser}{KumailMehdi8}
+
+% ---- hints and TODO markers -----------------------------------------------------------------------------
+% Set \hintsfalse before you export the final PDF: it hides every grey hint paragraph.
+\newif\ifhints \hintstrue
+\newcommand{\hint}[1]{\ifhints{\par\color{gray}\itshape\footnotesize #1\par}\fi}
+\newcommand{\todo}[1]{{\bfseries\color{red}[#1]}}          % anything still red in the PDF is not finished
+
+% ---- picks up tables / figures / numbers produced by the notebook ---------------------------------------
+\newcommand{\tabin}[1]{\IfFileExists{../../tables/#1.tex}{\input{../../tables/#1.tex}}{\IfFileExists{tables/#1.tex}{\input{tables/#1.tex}}{\fbox{\footnotesize run the notebook to create tables/#1.tex}}}}
+\newcommand{\figin}[2][\columnwidth]{\IfFileExists{../../figures/#2.pdf}{\includegraphics[width=#1]{../../figures/#2.pdf}}{\IfFileExists{figures/#2.pdf}{\includegraphics[width=#1]{figures/#2.pdf}}{\fbox{\parbox{0.9\columnwidth}{\centering\footnotesize\vspace{1.2cm}run the notebook to create figures/#2.pdf\vspace{1.2cm}}}}}}
+\newcommand{\nBestModel}{\todo{nBestModel}}
+\newcommand{\nBestMacroF}{\todo{nBestMacroF}}
+\newcommand{\nBestAcc}{\todo{nBestAcc}}
+\newcommand{\nBestWeightedF}{\todo{nBestWeightedF}}
+\newcommand{\nWorstPair}{\todo{nWorstPair}}
+\newcommand{\nWorstPairCount}{\todo{nWorstPairCount}}
+\newcommand{\nBalancedDeltaF}{\todo{nBalancedDeltaF}}
+\newcommand{\nBalancedDeltaAcc}{\todo{nBalancedDeltaAcc}}
+\newcommand{\nKNinetyEight}{\todo{nKNinetyEight}}
+\newcommand{\nNtrain}{\todo{nNtrain}}
+\newcommand{\nNtest}{\todo{nNtest}}
+\newcommand{\nSeed}{\todo{nSeed}}
+\newcommand{\nTimeMin}{\todo{nTimeMin}}
+\IfFileExists{../../tables/A3_numbers.tex}{\input{../../tables/A3_numbers.tex}}{\IfFileExists{tables/A3_numbers.tex}{\input{tables/A3_numbers.tex}}{}}
+
+\begin{document}
+\twocolumn[{\begin{center}
+{\scshape\footnotesize The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[3pt]
+{\Large\bfseries Task A3: Dry Bean Variety Recognition from Shape Features}\\[3pt]
+{\normalsize \studentname \quad$|$\quad Roll No. \rollno \quad$|$\quad Section \sectionname}\\[2pt]
+{\footnotesize Repository: \texttt{https://github.com/\ghuser/AI101-ML-Assignment-\rollno} \quad$|$\quad Instructor: Dr. Muhammad Awais, AI Architect}
+\end{center}\vspace{2pt}}]
+
+\section{Introduction}
+\hint{Context and motivation (automated seed sorting; why variety recognition matters), what you did, and your main finding in one sentence.}
+Dry beans are sorted by variety before sale, and manual sorting is slow and inconsistent. We classify seven bean varieties from 16 shape features extracted from images. We compared five classifiers using a stratified 70/15/15 split and validation-set tuning. The best model, \nBestModel, reached a test macro-F1 of \nBestMacroF. \todo{finish: one sentence on the main finding, e.g.\ which varieties are hardest}
+
+\section{Problem Statement}
+\hint{Formal definition: input, output, task type, metric, constraints (imbalance).}
+Given $\mathbf{x}\in\mathbb{R}^{16}$ (area, perimeter, axis lengths, eccentricity, solidity, roundness, compactness, shape factors, \ldots) describing one bean, learn $f:\mathbf{x}\mapsto y$ with $y\in\{\text{Barbunya, Bombay, Cali, Dermason, Horoz, Seker, Sira}\}$. This is supervised seven-class classification. Classes are imbalanced, so the primary metric is macro-F1, which weights every variety equally; accuracy and weighted-F1 are also reported. \todo{add the constraint that matters for sorting: cost of confusing similar varieties}
+
+\section{Dataset Used}
+\hint{Name, source, link, citation, licence; how it was collected; features and target; every cleaning step with counts.}
+We use the Dry Bean Dataset~\cite{bean} (UCI repository id 602, CC BY 4.0). Images of grains of seven registered varieties were segmented and reduced to 12 geometric features and 4 shape factors. We checked for missing values and exact duplicate rows (counts in Table~\ref{tab:stats}) and removed duplicates before splitting so that identical beans cannot appear in both train and test. \todo{check the licence on the UCI page and state the duplicate count you removed}
+
+\section{Dataset Statistics}
+\hint{One table and at least one EDA figure.}
+\begin{table}[t]\caption{Dataset statistics.}\label{tab:stats}\centering\small\tabin{A3_stats}\end{table}
+\begin{figure}[t]\centering\figin{A3_eda}\caption{EDA: (a) class counts, (b) 2-D PCA of the training set.}\label{fig:eda}\end{figure}
+
+\section{Methodology}
+\subsection{Learning Setting}
+\hint{Task type, models chosen and why each was chosen, feature pipeline in one or two sentences.}
+Supervised multi-class classification. Logistic regression (multinomial) is the linear baseline; an RBF-kernel SVM captures smooth non-linear boundaries; random forest and histogram gradient boosting handle redundant features and interactions; an MLP is the neural model. All features are standardised inside a scikit-learn pipeline. \todo{one sentence on why these five}
+\subsection{Data Split Approach}
+\hint{Ratios, stratification, seed, leakage prevention.}
+Stratified 70/15/15 train/validation/test split with random seed \nSeed\ (\nNtrain\ training and \nNtest\ test beans). Hyper-parameters are chosen on the validation set only; the scaler (and PCA) are fitted on the training split only; the test set is used once for the final scores.
+\subsection{Parameter Settings}
+\hint{One row per model: search space and chosen values.}
+\begin{table}[t]\caption{Hyperparameter settings (lr = learning rate, cw = class weight).}\label{tab:params}\centering\scriptsize\tabin{A3_params}\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+\hint{Every number must come from your notebook. Report all models on the same test set.}
+\begin{table}[t]\caption{Test-set results. Best value in bold.}\label{tab:res}\centering\small\resizebox{\columnwidth}{!}{\tabin{A3_results}}\end{table}
+\begin{figure}[t]\centering\figin[0.8\columnwidth]{A3_cm}\caption{Confusion matrix of \nBestModel\ on the test set.}\label{fig:cm}\end{figure}
+\begin{figure}[t]\centering\figin[0.85\columnwidth]{A3_pca_k}\caption{Macro-F1 of the best model on the first $k$ PCA components.}\label{fig:pca}\end{figure}
+\subsection{Analysis}
+\hint{Answer ALL of these in your own words, with numbers from the notebook: (1) Which model is best and why is accuracy alone misleading here? (2) Which varieties are confused (\nWorstPair, \nWorstPairCount\ errors) and why, judging by the feature distributions printed in the notebook? (3) Does class weighting improve macro-F1 (change \nBalancedDeltaF) and at what cost to accuracy (change \nBalancedDeltaAcc)? (4) How many PCA components keep about 98\,\% of the best macro-F1 (notebook: \nKNinetyEight)? (5) Limitations: single split, one dataset.}
+\todo{Your text.}
+
+\section{Conclusion}
+\hint{Two or three sentences: what worked, what did not, what you would try next.}
+\todo{Your text.}
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic) \todo{confirm tool and version} for generating the initial notebook code and the LaTeX report template, and for explaining concepts \todo{add anything else, e.g. polishing wording}. The following parts were generated or substantially assisted by AI: \todo{list the notebook cells and report sections that started from AI output}. I verified this content by running every notebook cell myself, reading the code line by line, and checking every number in this report against my notebook output. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+\hint{Edit this so it is TRUE for you. If you used no AI tools, replace the whole paragraph by: ``No generative AI tools were used in preparing this task.''}
+
+\begin{thebibliography}{9}\small
+\bibitem{bean} M.~Koklu and I.~A. Ozkan, ``Multiclass classification of dry beans using computer vision and machine learning techniques,'' \textit{Computers and Electronics in Agriculture}, vol. 174, 105507, 2020. Dataset: Dry Bean Dataset, UCI Machine Learning Repository, 2020. \url{https://archive.ics.uci.edu/dataset/602/dry+bean+dataset}
+
+\bibitem{sklearn} F. Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
