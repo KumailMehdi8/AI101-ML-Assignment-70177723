@@ -1,0 +1,229 @@
+{
+  "seed": 42,
+  "smoke": false,
+  "device": "Tesla T4",
+  "systems": {
+    "Model 1 (greedy)": {
+      "BLEU": 5.52619731962743,
+      "chrF": 22.155118482012583,
+      "len_ratio": 0.7545954265611258
+    },
+    "Model 1 (beam 4)": {
+      "BLEU": 6.310716465318086,
+      "chrF": 22.8117094010059,
+      "len_ratio": 0.7312225153913808
+    },
+    "Model 2 (pre-trained)": {
+      "BLEU": 25.657122924608075,
+      "chrF": 46.33978076507766,
+      "len_ratio": 1.0881926121372032
+    },
+    "Model 2 (fine-tuned)": {
+      "BLEU": 23.426733931673656,
+      "chrF": 43.67447734045846,
+      "len_ratio": 1.0142700087950747
+    }
+  },
+  "errors": {
+    "Model 1 (greedy)": {
+      "Repeated trigram (%)": 16.6,
+      "Latin script / untranslated (%)": 1.8499999999999999,
+      "<unk> in output (%)": 0.0,
+      "Over 2x reference length (%)": 3.85,
+      "Empty output (%)": 0.0
+    },
+    "Model 1 (beam 4)": {
+      "Repeated trigram (%)": 15.85,
+      "Latin script / untranslated (%)": 2.9000000000000004,
+      "<unk> in output (%)": 0.0,
+      "Over 2x reference length (%)": 2.75,
+      "Empty output (%)": 0.0
+    },
+    "Model 2 (pre-trained)": {
+      "Repeated trigram (%)": 8.15,
+      "Latin script / untranslated (%)": 0.8,
+      "<unk> in output (%)": 0.0,
+      "Over 2x reference length (%)": 3.75,
+      "Empty output (%)": 0.0
+    },
+    "Model 2 (fine-tuned)": {
+      "Repeated trigram (%)": 7.8,
+      "Latin script / untranslated (%)": 1.0,
+      "<unk> in output (%)": 0.0,
+      "Over 2x reference length (%)": 3.3000000000000003,
+      "Empty output (%)": 0.0
+    }
+  },
+  "buckets": [
+    {
+      "Source words": "1-10",
+      "n": 903,
+      "Model 1 (greedy)": 5.611258308278184,
+      "Model 1 (beam 4)": 7.021540053159205,
+      "Model 2 (pre-trained)": 25.65464336052306,
+      "Model 2 (fine-tuned)": 20.613423172643042
+    },
+    {
+      "Source words": "11-20",
+      "n": 469,
+      "Model 1 (greedy)": 8.369343811601839,
+      "Model 1 (beam 4)": 9.075436334227525,
+      "Model 2 (pre-trained)": 24.75205453613408,
+      "Model 2 (fine-tuned)": 16.458761421718773
+    },
+    {
+      "Source words": "21-30",
+      "n": 265,
+      "Model 1 (greedy)": 7.667681382606074,
+      "Model 1 (beam 4)": 8.76078601221422,
+      "Model 2 (pre-trained)": 23.111155571815186,
+      "Model 2 (fine-tuned)": 19.33576531094696
+    },
+    {
+      "Source words": ">30",
+      "n": 363,
+      "Model 1 (greedy)": 3.1351769155176985,
+      "Model 1 (beam 4)": 3.677396702271824,
+      "Model 2 (pre-trained)": 27.055106991708005,
+      "Model 2 (fine-tuned)": 28.03964847810738
+    }
+  ],
+  "cleaning": [
+    {
+      "Step": "Raw pairs",
+      "Train": 753913,
+      "Train removed": 0,
+      "Validation": 2000,
+      "Test (info only)": 2000
+    },
+    {
+      "Step": "Remove empty pairs",
+      "Train": 753913,
+      "Train removed": 0,
+      "Validation": 2000,
+      "Test (info only)": 2000
+    },
+    {
+      "Step": "Remove duplicate pairs",
+      "Train": 724408,
+      "Train removed": 29505,
+      "Validation": 1860,
+      "Test (info only)": 1871
+    },
+    {
+      "Step": "Remove targets without Urdu script",
+      "Train": 722898,
+      "Train removed": 1510,
+      "Validation": 1833,
+      "Test (info only)": 1843
+    },
+    {
+      "Step": "Remove sentences > 30 tokens",
+      "Train": 434249,
+      "Train removed": 288649,
+      "Validation": 1353,
+      "Test (info only)": 1359
+    },
+    {
+      "Step": "Remove length ratio > 3",
+      "Train": 431215,
+      "Train removed": 3034,
+      "Validation": 1331,
+      "Test (info only)": 1334
+    }
+  ],
+  "oov_test_en": 2.211152622111526,
+  "oov_test_ur": 2.598267821452365,
+  "test_in_train_pct": 1.6500000000000001,
+  "m2_exact_match_pct": 11.1,
+  "beam_alpha": 1.0,
+  "tuning": [
+    {
+      "decoder": "greedy",
+      "alpha": NaN,
+      "BLEU": 8.704392565048321,
+      "chrF": 25.17779100986573,
+      "len_ratio": 1.0169235418555456
+    },
+    {
+      "decoder": "beam k=4",
+      "alpha": 0.0,
+      "BLEU": 10.343941418299917,
+      "chrF": 26.04522593373187,
+      "len_ratio": 0.8919613176186159
+    },
+    {
+      "decoder": "beam k=4",
+      "alpha": 0.6,
+      "BLEU": 10.361332170818994,
+      "chrF": 26.24128940376918,
+      "len_ratio": 0.9170444242973708
+    },
+    {
+      "decoder": "beam k=4",
+      "alpha": 1.0,
+      "BLEU": 10.48526052848815,
+      "chrF": 26.568419228255298,
+      "len_ratio": 0.9752190994258084
+    }
+  ],
+  "model1_history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.5819597429750685,
+      "val_loss": 4.527316134754597,
+      "minutes": 1.4578213334083556
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.283849375644563,
+      "val_loss": 4.153104900894586,
+      "minutes": 2.893845041592916
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.7923015769223483,
+      "val_loss": 4.02792347647444,
+      "minutes": 4.328916271527608
+    },
+    {
+      "epoch": 4,
+      "train_loss": 2.5085936826297046,
+      "val_loss": 3.9678309592568297,
+      "minutes": 5.763342380523682
+    },
+    {
+      "epoch": 5,
+      "train_loss": 2.324027020893058,
+      "val_loss": 3.9371830498665368,
+      "minutes": 7.1957091371218365
+    },
+    {
+      "epoch": 6,
+      "train_loss": 2.1847648132569573,
+      "val_loss": 3.9577846160821077,
+      "minutes": 8.628873542944591
+    },
+    {
+      "epoch": 7,
+      "train_loss": 2.079607503997158,
+      "val_loss": 3.9653480532681415,
+      "minutes": 10.063799770673116
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.9964032687777973,
+      "val_loss": 3.971266326933913,
+      "minutes": 11.49692132472992
+    }
+  ],
+  "model1_minutes": 11.497385493914287,
+  "model2_ft_minutes": 8.460794504483541,
+  "m2_val_loss_before_after": [
+    1.1229541185115717,
+    1.1439056547636959
+  ],
+  "m1_params": 12139840,
+  "m2_params": 76419584,
+  "runtime_min": 24.08061247666677
+}
