@@ -1,0 +1,8 @@
+\begin{tabular}{@{}p{1.2cm}p{3.6cm}p{3.4cm}@{}}
+\toprule
+Model & Architecture / data & Training / decoding \\
+\midrule
+Model 1 & BPE 8,000 (EN) / 8,000 (UR); max 64 pieces; emb 256; BiGRU enc. 256/dir; GRU dec. 512; Bahdanau att. 256; dropout 0.3; 12.1M params & Adam, lr 0.001, batch 128, teacher forcing, clip 1.0, max 15 ep., early stop (patience 3), stopped after 8; greedy and beam 4, $\alpha\in\{0, 0.6, 1\}$ (val) $\to$ 1 \\
+Model 2 & Helsinki-NLP/opus-mt-en-ur (MarianMT transformer, 76.4M params), own SentencePiece vocab & beam 4; fine-tuned 1 ep.: AdamW, lr 5e-05, batch 32, max 64 tokens, linear schedule (5\% warm-up) \\
+\bottomrule
+\end{tabular}

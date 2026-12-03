@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrr}
+\toprule
+Filter & Train & Train removed & Validation & Test (info only) \\
+\midrule
+Raw pairs & 753,913 & 0 & 2,000 & 2,000 \\
+Remove empty pairs & 753,913 & 0 & 2,000 & 2,000 \\
+Remove duplicate pairs & 724,408 & 29,505 & 1,860 & 1,871 \\
+Remove targets without Urdu script & 722,898 & 1,510 & 1,833 & 1,843 \\
+Remove sentences > 30 tokens & 434,249 & 288,649 & 1,353 & 1,359 \\
+Remove length ratio > 3 & 431,215 & 3,034 & 1,331 & 1,334 \\
+\bottomrule
+\end{tabular}

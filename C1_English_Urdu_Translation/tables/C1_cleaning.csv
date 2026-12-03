@@ -1,0 +1,7 @@
+Step,Train,Train removed,Validation,Test (info only)
+Raw pairs,753913,0,2000,2000
+Remove empty pairs,753913,0,2000,2000
+Remove duplicate pairs,724408,29505,1860,1871
+Remove targets without Urdu script,722898,1510,1833,1843
+Remove sentences > 30 tokens,434249,288649,1353,1359
+Remove length ratio > 3,431215,3034,1331,1334
