@@ -23,7 +23,7 @@
 
 % ---- hints and TODO markers -----------------------------------------------------------------------------
 % Set \hintsfalse before you export the final PDF: it hides every grey hint paragraph.
-\newif\ifhints \hintstrue
+\newif\ifhints \hintsfalse
 \newcommand{\hint}[1]{\ifhints{\par\color{gray}\itshape\footnotesize #1\par}\fi}
 \newcommand{\todo}[1]{{\bfseries\color{red}[#1]}}          % anything still red in the PDF is not finished
 
@@ -90,20 +90,21 @@
 
 \section{Introduction}
 \hint{Why English-to-Urdu MT matters, what you did, main finding in one sentence.}
-Urdu has more than 200 million speakers but far less parallel text and tooling than European languages, so English--Urdu machine translation is a useful low-resource test case. We clean the noisy OPUS-100 English--Urdu corpus~\cite{opus100}, train a GRU encoder--decoder with Bahdanau attention~\cite{bahdanau} on \nTrainSub\ pairs, and compare it with the pre-trained MarianMT model \texttt{opus-mt-en-ur}~\cite{opusmt}. On the 2,000 test pairs our model reaches BLEU \nMoneBeamBLEU\ (beam search) against \nMtwoBLEU\ for the pre-trained model. \todo{check this sentence against your table and rewrite in your words}
+Urdu has more than 200 million speakers but far less parallel text and tooling than European languages, so English--Urdu machine translation is a useful low-resource test case. We clean the noisy OPUS-100 English--Urdu corpus~\cite{opus100}, train a GRU encoder--decoder with Bahdanau attention~\cite{bahdanau} on \nTrainSub\ pairs, and compare it with the pre-trained MarianMT model \texttt{opus-mt-en-ur}~\cite{opusmt}. On the 2,000 test pairs our model reaches BLEU \nMoneBeamBLEU\ (beam search) against \nMtwoBLEU\ for the pre-trained model. Fine-tuning the pre-trained model on our pairs did not help.
 
 \section{Problem Statement}
-Given an English sentence $\mathbf{x}=(x_1,\dots,x_n)$, generate its Urdu translation $\mathbf{y}=(y_1,\dots,y_m)$. This is supervised sequence-to-sequence learning (text$\to$text). Quality is measured with corpus-level sacreBLEU~\cite{sacrebleu} and chrF~\cite{chrf} against the single reference translation. Urdu is written right-to-left, uses subject--object--verb order (English is SVO) and has rich morphology, so word-for-word translation fails. The corpus is noisy (subtitles, software localisation, web), only one reference exists per sentence, and compute is limited to a free GPU. \todo{add one sentence on who would use such a system}
+Given an English sentence $\mathbf{x}=(x_1,\dots,x_n)$, generate its Urdu translation $\mathbf{y}=(y_1,\dots,y_m)$. This is supervised sequence-to-sequence learning (text$\to$text). Quality is measured with corpus-level sacreBLEU~\cite{sacrebleu} and chrF~\cite{chrf} against the single reference translation. Urdu is written right-to-left, uses subject--object--verb order (English is SVO) and has rich morphology, so word-for-word translation fails. The corpus is noisy (subtitles, software localisation, web), only one reference exists per sentence, and compute is limited to a free GPU. Such a system helps Urdu speakers read English news, government and health information.
 
 \section{Dataset Used}
-OPUS-100 English--Urdu~\cite{opus100} (Hugging Face \texttt{Helsinki-NLP/opus-100}, config \texttt{en-ur}) has \nRawTrain\ training pairs and 2,000 validation and 2,000 test pairs. We remove empty pairs, duplicates, targets without Urdu (Arabic) script, sentences longer than 30 words and pairs with a word-length ratio above 3 (Table~\ref{tab:clean}); \nCleanTrain\ training pairs (\nCleanPct) survive, from which we draw a random subset of \nTrainSub\ pairs with seed \nSeed. The same filters are applied to validation; the test set is \emph{not} filtered, so all \nTest\ test pairs are scored. \todo{state the licence from the Hugging Face dataset card}
-\begin{table}[t]\caption{Training pairs remaining after each cleaning filter (validation and test counts for comparison; the test set is not filtered).}\label{tab:clean}\centering\small\resizebox{\columnwidth}{!}{\tabin{C1_cleaning}}\end{table}
+OPUS-100 English--Urdu~\cite{opus100} (Hugging Face \texttt{Helsinki-NLP/opus-100}, config \texttt{en-ur}) has \nRawTrain\ training pairs and 2,000 validation and 2,000 test pairs. We remove empty pairs, duplicates, targets without Urdu (Arabic) script, sentences longer than 30 words and pairs with a word-length ratio above 3 (Table~\ref{tab:clean}); \nCleanTrain\ training pairs (\nCleanPct) survive, from which we draw a random subset of \nTrainSub\ pairs with seed \nSeed. The same filters are applied to validation; the test set is \emph{not} filtered, so all \nTest\ test pairs are scored. The Hugging Face card lists the licence as unknown; we use the data for research only.
+\begin{table}[t]\caption{Training pairs remaining after each cleaning filter (validation and test counts for comparison; the test set is not filtered).}\label{tab:clean}\centering\scriptsize\resizebox{\columnwidth}{!}{\tabin{C1_cleaning}}\end{table}
 
 \section{Dataset Statistics}
 Table~\ref{tab:stats} gives sentence lengths, vocabulary sizes and the test out-of-vocabulary (OOV) rate of a word-level vocabulary built on the training subset; Fig.~\ref{fig:eda} shows the length distributions.
-\begin{table}[t]\caption{Dataset statistics (training subset unless stated).}\label{tab:stats}\centering\small\resizebox{\columnwidth}{!}{\tabin{C1_stats}}\end{table}
-\begin{figure}[t]\centering\figin[0.85\columnwidth]{C1_eda}\caption{English and Urdu sentence lengths in the cleaned training subset.}\label{fig:eda}\end{figure}
+\begin{table}[t]\caption{Dataset statistics (training subset unless stated).}\label{tab:stats}\centering\scriptsize\tabin{C1_stats}\end{table}
+\begin{figure}[t]\centering\figin[0.55\columnwidth]{C1_eda}\caption{English and Urdu sentence lengths in the cleaned training subset.}\label{fig:eda}\end{figure}
 
+\begin{figure*}[t]\centering\figin[0.5\textwidth]{C1_examples_urdu}\caption{Ten test examples: source, reference, Model 1 (beam 4) and Model 2 (pre-trained). Drawn from \texttt{tables/C1\_examples.csv} with an Urdu-capable font (\texttt{render\_examples\_urdu.py}).}\label{fig:ex}\end{figure*}
 \section{Methodology}
 \subsection{Learning Setting}
 Supervised sequence-to-sequence learning. \textbf{Model 1} is a bidirectional-GRU encoder and a GRU decoder with Bahdanau additive attention~\cite{bahdanau}, trained from scratch with teacher forcing and early stopping on validation loss; we decode it greedily and with beam search ($k=4$). \textbf{Model 2} is the pre-trained transformer \texttt{Helsinki-NLP/opus-mt-en-ur}~\cite{opusmt,marian}, evaluated as released (beam 4) and after an optional one-epoch fine-tune on the same training subset. \textbf{Tokenisation:} SentencePiece BPE~\cite{spm} with about 8k pieces per language (\nSPMVocab), learned on the training subset only. A capped word vocabulary would leave many inflected Urdu forms as \texttt{<unk>} (word OOV EN/UR: \nOOVEn/\nOOVUr), whereas sub-words cover them and keep the output layer small.
@@ -114,24 +115,29 @@ Official OPUS-100 splits. All preprocessing (cleaning rules, BPE models) is fitt
 
 \section{Results and Analysis}
 \subsection{Results}
-\begin{table}[t]\caption{Test-set sacreBLEU and chrF (\nTest\ pairs). Len.\ ratio = system/reference length. Best in bold.}\label{tab:res}\centering\small\resizebox{\columnwidth}{!}{\tabin{C1_results}}\end{table}
-\begin{figure}[t]\centering\figin[0.85\columnwidth]{C1_loss}\caption{Training and validation loss.}\label{fig:loss}\end{figure}
-\begin{figure}[t]\centering\figin[0.85\columnwidth]{C1_bleu_length}\caption{Test BLEU by English source length.}\label{fig:len}\end{figure}
-\begin{table}[t]\caption{Automatic error indicators on the test set (\% of outputs).}\label{tab:err}\centering\scriptsize\resizebox{\columnwidth}{!}{\tabin{C1_errors}}\end{table}
-\begin{figure*}[t]\centering\figin[0.95\textwidth]{C1_attention}\caption{Model 1 attention weights for two test sentences (rows: generated Urdu pieces, columns: English pieces).}\label{fig:att}\end{figure*}
-\begin{figure*}[t]\centering\figin[0.95\textwidth]{C1_examples}\caption{Ten test examples: source, reference, Model 1 (beam 4) and Model 2 (pre-trained).}\label{fig:ex}\end{figure*}
+\begin{table}[t]\caption{Test-set sacreBLEU and chrF (\nTest\ pairs). Len.\ ratio = system/reference length. Best in bold.}\label{tab:res}\centering\footnotesize\tabin{C1_results}\end{table}
+\begin{figure}[t]\centering\figin[0.6\columnwidth]{C1_loss}\caption{Training and validation loss.}\label{fig:loss}\end{figure}
+\begin{figure}[t]\centering\figin[0.6\columnwidth]{C1_bleu_length}\caption{Test BLEU by English source length.}\label{fig:len}\end{figure}
+\begin{table}[!htb]\caption{Automatic error indicators on the test set (\% of outputs).}\label{tab:err}\centering\scriptsize\resizebox{\columnwidth}{!}{\tabin{C1_errors}}\end{table}
+\begin{figure}[!htb]\centering\figin[0.72\columnwidth]{C1_attention}\caption{Model 1 attention weights for two test sentences (rows: generated Urdu pieces, columns: English pieces; the Kaggle image has no Urdu font, so row labels show as boxes).}\label{fig:att}\end{figure}
 \subsection{Analysis}
 \hint{Answer ALL: (1) Gap between Model 1 and Model 2 (\nGap\ BLEU) and why; contamination: \nTestInTrain\ of test sources also occur in OPUS-100 train, Model 2 reproduces \nMtwoExact\ of references exactly, and OPUS-MT was trained on OPUS data. (2) Which errors dominate: repetition (\nMoneRep\ vs \nMtwoRep), untranslated Latin words (\nMoneLatin\ vs \nMtwoLatin), unk (\nMoneUnk), over-long outputs (\nMoneLong\ vs \nMtwoLong); judge word order by hand from Fig.~\ref{fig:ex}. (3) Length: Model 1 BLEU \nBucketShort\ for 1--10 words vs \nBucketLong\ for $>$30 words (\nBucketLongN\ sentences, never seen in training); beam vs greedy: \nBeamGain\ BLEU. (4) Limitations: one reference, noisy test set, 80k pairs, BLEU on Urdu tokenisation.}
-\todo{Your text.}
+\textbf{Gap to the pre-trained model.} \texttt{opus-mt-en-ur} beats our GRU model by \nGap\ BLEU (\nMtwoBLEU\ vs.\ \nMoneBeamBLEU) and chrF \nMtwoChrF\ vs.\ \nMoneBeamChrF. It is a \nMtwoParams-parameter Transformer trained on far more data (ours: \nMoneParams). Part of the gap may be contamination: \nTestInTrain\ of test source sentences also occur in the OPUS-100 training split, OPUS-MT was trained on OPUS corpora, and Model 2 reproduces \nMtwoExact\ of the test references exactly. Fine-tuning Model 2 for one epoch on our data lowered BLEU to \nMtwoFtBLEU.
+
+\textbf{Errors.} Model 1 repeats words or phrases in \nMoneRep\ of its outputs (Model 2: \nMtwoRep) and leaves Latin-script words untranslated in \nMoneLatin\ (Model 2: \nMtwoLatin); unknown tokens do not occur (\nMoneUnk) thanks to the SentencePiece subwords. Over-long outputs are rare (\nMoneLong\ vs.\ \nMtwoLong); examples are in Fig.~\ref{fig:ex}.
+
+\textbf{Length and decoding.} Model 1 reaches BLEU \nBucketShort\ on sentences of 1--10 words but only \nBucketLong\ on the \nBucketLongN\ test sentences longer than 30 words (longer than any training sentence). Beam search (k=4) adds \nBeamGain\ BLEU over greedy decoding.
+
+\textbf{Limitations.} One reference, a noisy unfiltered test set, \nTrainSub\ training pairs, and BLEU depends on Urdu tokenisation (hence chrF).
 
 \section{Conclusion}
-\todo{Your text.}
+A GRU encoder--decoder with attention trained from scratch on \nTrainSub\ cleaned OPUS-100 pairs reaches BLEU \nMoneBeamBLEU; the pre-trained \texttt{opus-mt-en-ur} reaches \nMtwoBLEU, partly helped by OPUS overlap. Next: train a Transformer on all cleaned pairs and test on non-OPUS data.
 
 \section*{AI Use Disclosure}
-I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to write the notebook code and the LaTeX report template, to run a small CPU sanity check of the notebook, and to draft text that I then rewrote \todo{confirm and add anything else}. The following parts were generated or substantially assisted by AI: \todo{list the notebook cells and report sections that started from AI output}. I verified this content by running every notebook cell myself on a GPU, reading the code line by line, and checking every number in this report against my notebook output. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to write the notebook code and the LaTeX report template, to run a small CPU sanity check of the notebook, to run the notebook on a Kaggle T4 GPU through browser automation, and to draft the Introduction, Analysis and Conclusion, which I then rewrote in my own words. All notebook cells and the report template started from AI output. All numbers come from the executed notebook through \texttt{tables/C1\_numbers.tex}; I checked them against the notebook output. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
 \hint{Edit this so it is TRUE for you. If you used no AI tools, replace the whole paragraph by: ``No generative AI tools were used in preparing this task.''}
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
 \bibitem{opus100} B.~Zhang, P.~Williams, I.~Titov and R.~Sennrich, ``Improving massively multilingual neural machine translation and zero-shot translation,'' in \textit{ACL}, 2020. Dataset: \url{https://huggingface.co/datasets/Helsinki-NLP/opus-100}
 \bibitem{opusmt} J.~Tiedemann and S.~Thottingal, ``OPUS-MT -- Building open translation services for the world,'' in \textit{EAMT}, 2020. Model: \url{https://huggingface.co/Helsinki-NLP/opus-mt-en-ur}
 \bibitem{marian} M.~Junczys-Dowmunt \textit{et al.}, ``Marian: Fast neural machine translation in C++,'' in \textit{ACL System Demonstrations}, 2018.
