@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+System & B-1 & B-2 & B-3 & B-4 & Words & Uniq.\% & Len \\
+\midrule
+M1 greedy & 57.9 & 40.1 & 27.0 & 17.9 & 484 & 89.1 & 11.0 \\
+M1 beam k=3 & 60.8 & 42.6 & 29.3 & 19.8 & 433 & 81.6 & 9.9 \\
+M1 beam k=5 & 61.2 & 43.0 & 29.8 & 20.2 & 423 & 78.3 & 9.3 \\
+M2 greedy & 60.1 & 42.6 & 29.0 & 19.5 & 372 & 92.9 & 10.7 \\
+M2 beam k=3 & 64.1 & 46.1 & 32.6 & 22.7 & 356 & 89.6 & 9.6 \\
+M2 beam k=5 & \textbf{64.7} & 47.1 & 33.9 & 23.9 & 347 & 86.8 & 9.0 \\
+BLIP 0-shot (beam k=3) & 64.5 & \textbf{48.6} & \textbf{35.5} & \textbf{25.5} & 515 & 75.4 & 6.9 \\
+\bottomrule
+\end{tabular}
