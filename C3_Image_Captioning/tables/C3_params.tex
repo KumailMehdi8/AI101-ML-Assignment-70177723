@@ -1,0 +1,10 @@
+\begin{tabular}{@{}p{1.2cm}p{3.6cm}p{3.4cm}@{}}
+\toprule
+Model & Architecture & Training \\
+\midrule
+Encoder & ResNet-50 (ImageNet), frozen; 224px input; cached 7$\times$7$\times$2048 grid & none (features extracted once) \\
+Model 1 & merge: image 2048$\to$256 (ReLU); emb 256$\to$LSTM 256; add $\to$ dense 256 $\to$ softmax 2,546; dropout 0.5; 2.4M params & Adam, lr 0.0004, batch 64, teacher forcing, clip 5, max 20 ep., early stop (patience 3); stopped after 19 \\
+Model 2 & soft attention (49 regions, att. 256, gate $\beta$); emb 256; LSTMCell 512; dropout 0.5; $\lambda_\alpha$=1; 11.5M params & same as Model 1; stopped after 11 \\
+Decoding & greedy; beam k$\in${3, 5} (sum of log-probs); max 25 words & system chosen by val.\ BLEU-4 \\
+\bottomrule
+\end{tabular}
