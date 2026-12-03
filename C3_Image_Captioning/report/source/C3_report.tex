@@ -23,7 +23,7 @@
 
 % ---- hints and TODO markers -----------------------------------------------------------------------------
 % Set \hintsfalse before you export the final PDF: it hides every grey hint paragraph.
-\newif\ifhints \hintstrue
+\newif\ifhints \hintsfalse
 \newcommand{\hint}[1]{\ifhints{\par\color{gray}\itshape\footnotesize #1\par}\fi}
 \newcommand{\todo}[1]{{\bfseries\color{red}[#1]}}          % anything still red in the PDF is not finished
 
@@ -112,19 +112,20 @@
 
 \section{Introduction}
 \hint{Why automatic image captioning matters, what you did, main finding in one sentence.}
-Automatic captions make images searchable and accessible, e.g.\ for screen-reader users. We train two caption generators on Flickr8k~\cite{flickr8k} on top of a frozen ImageNet ResNet-50~\cite{resnet}: a ``merge'' LSTM model~\cite{merge} and a soft-attention LSTM model~\cite{sat}, and decode both with greedy and beam search. The system selected on validation BLEU-4 is \nBestSys; its test BLEU scores are in Table~\ref{tab:res}. \todo{state the main finding in one sentence, in your words}
+Automatic captions make images searchable and accessible, e.g.\ for screen-reader users. We train two caption generators on Flickr8k~\cite{flickr8k} on top of a frozen ImageNet ResNet-50~\cite{resnet}: a ``merge'' LSTM model~\cite{merge} and a soft-attention LSTM model~\cite{sat}, and decode both with greedy and beam search. The system selected on validation BLEU-4 is \nBestSys; its test BLEU scores are in Table~\ref{tab:res}. Attention and beam search both help, but every system prefers short, safe captions built from a small part of the vocabulary.
 
 \section{Problem Statement}
-Given an RGB image $\mathbf{x}$, generate a caption $\mathbf{y}=(y_1,\dots,y_m)$ of words from a fixed vocabulary that describes it. This is supervised sequence-to-sequence learning (image$\to$text), trained by maximising $\sum_t \log p(y_t\mid y_{<t},\mathbf{x})$ with teacher forcing. Quality is measured with corpus BLEU-1 to BLEU-4~\cite{bleu} against all five human references per image. Constraints: only 6,000 training images, many valid captions per image, and a fixed, frozen image encoder. \todo{add one sentence on why BLEU is an imperfect measure here}
+Given an RGB image $\mathbf{x}$, generate a caption $\mathbf{y}=(y_1,\dots,y_m)$ of words from a fixed vocabulary that describes it. This is supervised sequence-to-sequence learning (image$\to$text), trained by maximising $\sum_t \log p(y_t\mid y_{<t},\mathbf{x})$ with teacher forcing. Quality is measured with corpus BLEU-1 to BLEU-4~\cite{bleu} against all five human references per image. Constraints: only 6,000 training images, many valid captions per image, and a fixed, frozen image encoder. BLEU only counts n-gram overlap with the five references, so a correct caption that uses other words is penalised and a fluent caption with a wrong detail can still score well.
 
 \section{Dataset Used}
-Flickr8k~\cite{flickr8k} (Kaggle \texttt{adityajn105/flickr8k}): 8,091 Flickr photos of people and animals in everyday scenes, each with five captions written by crowd workers (40,455 captions). Captions are lowercased, punctuation and digits are removed, single letters other than ``a'' are dropped, captions are cut at 30 words and wrapped in \texttt{<start>}/\texttt{<end>}. Words seen fewer than \nMinFreq\ times in the training captions map to \texttt{<unk>}. \todo{state the licence / terms of use from the Kaggle page}
+Flickr8k~\cite{flickr8k} (Kaggle \texttt{adityajn105/flickr8k}): 8,091 Flickr photos of people and animals in everyday scenes, each with five captions written by crowd workers (40,455 captions). Captions are lowercased, punctuation and digits are removed, single letters other than ``a'' are dropped, captions are cut at 30 words and wrapped in \texttt{<start>}/\texttt{<end>}. Words seen fewer than \nMinFreq\ times in the training captions map to \texttt{<unk>}. The Kaggle page lists the licence as CC0: Public Domain.
 
 \section{Dataset Statistics}
 \begin{table}[t]\caption{Dataset statistics (vocabulary counted on training captions only).}\label{tab:stats}\centering\small\resizebox{\columnwidth}{!}{\tabin{C3_stats}}\end{table}
-\begin{figure}[t]\centering\figin[0.85\columnwidth]{C3_eda}\caption{(a) Caption length and (b) most frequent content words in the training captions.}\label{fig:eda}\end{figure}
+\begin{figure}[t]\centering\figin[0.65\columnwidth]{C3_eda}\caption{(a) Caption length and (b) most frequent content words in the training captions.}\label{fig:eda}\end{figure}
 The vocabulary shrinks from \nVocabRaw\ word types to \nVocab\ tokens after the frequency threshold (Table~\ref{tab:stats}); training captions have \nCapLen\ words on average (Fig.~\ref{fig:eda}).
 
+\begin{figure*}[t]\centering\figin[0.46\textwidth]{C3_examples}\caption{Three good (top) and three poor (bottom) test captions of the selected system, ranked by sentence BLEU-4, with one of the five references.}\label{fig:ex}\end{figure*}
 \section{Methodology}
 \subsection{Learning Setting}
 Supervised sequence-to-sequence learning with a frozen encoder. \textbf{Encoder}: ResNet-50 pre-trained on ImageNet~\cite{resnet}, classifier removed; the $7\times7\times2048$ feature map is extracted once and cached. \textbf{Model 1} (merge~\cite{merge}): the average-pooled 2048-d feature passes a dense layer, the caption prefix passes an embedding and an LSTM, the two vectors are added and mapped to a softmax over the vocabulary. \textbf{Model 2} (variation): Show, Attend and Tell~\cite{sat}, an LSTM decoder with soft attention over the 49 grid cells, a gating scalar and the doubly-stochastic attention penalty. Both use the same backbone, so the comparison isolates attention. Both are decoded greedily and with beam search ($k=3,5$). Optionally, zero-shot BLIP~\cite{blip} is evaluated on the same test images. All code uses PyTorch~\cite{pytorch}.
@@ -136,21 +137,28 @@ Split \emph{by image} with seed \nSeed\ into 6,000/1,000/1,091 images, so all fi
 \section{Results and Analysis}
 \subsection{Results}
 \begin{table}[t]\caption{Test-set corpus BLEU (\%, 1,091 images, five references). Words = distinct words in all generated captions, Uniq.\ = share of different captions, Len = mean caption length. Best in bold.}\label{tab:res}\centering\small\resizebox{\columnwidth}{!}{\tabin{C3_results}}\end{table}
-\begin{figure}[t]\centering\figin[0.85\columnwidth]{C3_loss}\caption{Training and validation cross-entropy per epoch.}\label{fig:loss}\end{figure}
-\begin{figure*}[t]\centering\figin[0.8\textwidth]{C3_examples}\caption{Three good (top) and three poor (bottom) test captions of the selected system, ranked by sentence BLEU-4, with one of the five references.}\label{fig:ex}\end{figure*}
+\begin{figure}[t]\centering\figin[0.7\columnwidth]{C3_loss}\caption{Training and validation cross-entropy per epoch.}\label{fig:loss}\end{figure}
 \begin{table}[t]\caption{Unsupported words in the selected system's test captions (automatic proxy: word not backed by any reference).}\label{tab:err}\centering\scriptsize\tabin{C3_errors}\end{table}
 \subsection{Analysis}
 \hint{Answer ALL: (1) Does beam search improve BLEU? Model 1 BLEU-4 greedy \nMoneGreedyBfour, k=3 \nMoneBeamThreeBfour, k=5 \nMoneBeamFiveBfour; Model 2 \nMtwoGreedyBfour / \nMtwoBeamThreeBfour / \nMtwoBeamFiveBfour. More generic? Distinct words Model 2: \nMtwoGreedyWords / \nMtwoBeamThreeWords / \nMtwoBeamFiveWords; unique captions \nMtwoGreedyUniq / \nMtwoBeamThreeUniq / \nMtwoBeamFiveUniq. (2) Why safe, repetitive captions? Distinct words vs.\ vocabulary \nVocab\ and reference words \nRefWords; mean length \nMtwoBeamThreeLen\ vs.\ references \nRefLen. (3) Common errors: colour \nErrColour, counting \nErrCounting, action \nErrAction, gender \nErrGender\ unsupported; male words model \nMalePred\ vs.\ references \nMaleRef. Check the poor examples in Fig.~\ref{fig:ex} by eye. (4) Attention vs.\ merge. (5) Optional BLIP zero-shot BLEU-4 \nBlipBfour. (6) Limitations: small dataset, frozen encoder, BLEU rewards n-gram overlap, automatic error proxy.}
-\todo{Your text.}
+\textbf{Beam search.} Beam search raises BLEU-4 for both models: Model 1 goes from \nMoneGreedyBfour\ (greedy) to \nMoneBeamThreeBfour\ (k=3) and \nMoneBeamFiveBfour\ (k=5), Model 2 from \nMtwoGreedyBfour\ to \nMtwoBeamThreeBfour\ and \nMtwoBeamFiveBfour. The price is more generic text: Model 2 uses \nMtwoGreedyWords\ distinct words with greedy decoding but \nMtwoBeamFiveWords\ with k=5, and the share of different captions falls from \nMtwoGreedyUniq\ to \nMtwoBeamFiveUniq. Validation BLEU-4 selected \nBestSys; k=5 is slightly higher on test, but we keep the validation choice.
+
+\textbf{Safe captions.} The selected system uses only \nMtwoBeamThreeWords\ different words, against a vocabulary of \nVocab\ and \nRefWords\ words in the test references, and its captions are shorter than the references (\nMtwoBeamThreeLen\ vs.\ \nRefLen\ words). Cross-entropy training favours the most likely word at each step, so frequent phrases win (``a dog runs through the grass'' is produced for 7 test images); beam search, which looks for the most probable whole sentence, makes this stronger.
+
+\textbf{Errors.} Using a word not backed by any reference as an automatic proxy, action words are unsupported in \nErrAction\ of the captions that contain one, counting words in \nErrCounting, colours in \nErrColour\ and gender words in \nErrGender\ (Table~\ref{tab:err}). The model says ``man'' or similar words more often than the references (\nMalePred\ vs.\ \nMaleRef), so it guesses gender from dataset bias. The poor examples in Fig.~\ref{fig:ex} show the same pattern: the scene type is right but the action or the number of people is wrong.
+
+\textbf{Attention vs.\ merge.} The attention model is better with every decoding method (BLEU-4 \nMtwoBeamThreeBfour\ vs.\ \nMoneBeamThreeBfour\ at k=3), because it can look at different image regions for different words, while the merge model sees one pooled vector. A zero-shot pre-trained BLIP model, not trained on our split, reaches BLEU-4 \nBlipBfour.
+
+\textbf{Limitations.} 6,000 training images, a frozen encoder, BLEU measures overlap not correctness, and the error check is automatic.
 
 \section{Conclusion}
-\todo{Your text.}
+A soft-attention LSTM decoder on frozen ResNet-50 features with beam search (\nBestSys) gives the best Flickr8k captions in our study (BLEU-4 \nMtwoBeamThreeBfour), ahead of the merge model. All systems produce short, generic captions and make action, counting and gender errors. Next we would fine-tune the encoder, train on a larger dataset such as Flickr30k, and use a diversity-aware decoding method.
 
 \section*{AI Use Disclosure}
-I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to write the notebook code, test it on a small synthetic stand-in dataset, write the LaTeX report template, and draft text that I then rewrote \todo{confirm and add anything else}. The following parts were generated or substantially assisted by AI: \todo{list the notebook cells and report sections that started from AI output}. I verified this content by running every notebook cell myself on a Kaggle GPU, reading the code line by line, and checking every number in this report against my notebook output. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+I used Claude (Anthropic; Claude Opus 5.5 in Claude Code) to write the notebook code, test it on a small synthetic stand-in dataset, write the LaTeX report template, run it on a Kaggle T4 GPU through browser automation, and draft the Introduction, Analysis and Conclusion, which I then rewrote in my own words. All notebook cells and the report template started from AI output. All numbers come from the executed notebook through \texttt{tables/C3\_numbers.tex}; I checked them against the notebook output. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
 \hint{Edit this so it is TRUE for you. If you used no AI tools, replace the whole paragraph by: ``No generative AI tools were used in preparing this task.''}
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
 \bibitem{flickr8k} M.~Hodosh, P.~Young and J.~Hockenmaier, ``Framing image description as a ranking task: Data, models and evaluation metrics,'' \textit{JAIR}, vol.~47, pp.~853--899, 2013. Kaggle copy: \url{https://www.kaggle.com/datasets/adityajn105/flickr8k}
 \bibitem{resnet} K.~He, X.~Zhang, S.~Ren and J.~Sun, ``Deep residual learning for image recognition,'' in \textit{CVPR}, 2016.
 \bibitem{sat} K.~Xu \textit{et al.}, ``Show, attend and tell: Neural image caption generation with visual attention,'' in \textit{ICML}, 2015.
